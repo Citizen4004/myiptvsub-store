@@ -1,0 +1,338 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { ALL_BLOG_POSTS, getBlogPostWordCount } from '../../data/blogPosts';
+import { getCategoryBySlug } from '../../data/blogCategories';
+import type { BlogPost } from '../../data/blogTypes';
+import { SITE, getTrialWhatsAppUrl, getGeneralWhatsAppUrl } from '../../data/site';
+import { buildBlogPostingSchema, buildFAQSchema } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return ALL_BLOG_POSTS.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+const category = getCategoryBySlug(post.categorySlug);
+const categoryName = category?.name ?? 'Streaming Guides';
+const canonicalPath = `/blog/${post.slug}/`;
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Blog', path: '/blog/' },
+  { name: categoryName, path: `/blog/category/${post.categorySlug}/` },
+  { name: post.h1, path: canonicalPath },
+];
+
+const wordCount = getBlogPostWordCount(post);
+
+const extraSchemas: Record<string, unknown>[] = [
+  buildBlogPostingSchema({
+    slug: post.slug,
+    title: post.h1,
+    description: post.metaDescription,
+    datePublished: post.datePublished,
+    dateModified: post.dateModified,
+    categoryName,
+    wordCount,
+    citations: post.citations.map((c) => ({ title: c.title, url: c.url })),
+  }),
+];
+
+if (post.faqs.length > 0) {
+  extraSchemas.push(buildFAQSchema(canonicalPath, post.faqs));
+}
+
+const relatedPosts = ALL_BLOG_POSTS.filter(
+  (p) => p.categorySlug === post.categorySlug && p.slug !== post.slug
+).slice(0, 3);
+
+const trialUrl = getTrialWhatsAppUrl();
+const contactUrl = getGeneralWhatsAppUrl();
+---
+
+<BaseLayout
+  title={post.title}
+  description={post.metaDescription}
+  canonicalPath={canonicalPath}
+  breadcrumbs={breadcrumbs}
+  extraSchemas={extraSchemas}
+  isBlogPost={true}
+  datePublished={post.datePublished}
+  dateModified={post.dateModified}
+>
+  <!-- ARTICLE HEADER -->
+  <section class="hero-gradient py-12 sm:py-16">
+    <div class="site-container max-w-4xl">
+      <Breadcrumbs items={breadcrumbs} dark={true} />
+      <div class="flex flex-wrap items-center gap-2.5 text-xs font-bold mb-3">
+        <a
+          href={`/blog/category/${post.categorySlug}/`}
+          class="px-3 py-1 rounded-full bg-amber-400 text-gray-950 hover:bg-amber-300 transition-colors"
+        >
+          {categoryName}
+        </a>
+        <span class="text-blue-100">
+          Published by {SITE.brandName} · Updated {post.dateModified} · {post.readingMinutes} min read
+        </span>
+      </div>
+
+      <h1 class="text-2xl sm:text-4xl lg:text-[42px] font-black text-white leading-tight mb-4">
+        {post.h1}
+      </h1>
+
+      <!-- Section 6: 1-2 sentence takeaway right after H1 -->
+      <p class="text-blue-100 text-base sm:text-lg leading-relaxed font-medium">
+        {post.takeaway}
+      </p>
+    </div>
+  </section>
+
+  <!-- ARTICLE BODY + SIDEBAR -->
+  <article class="py-12 sm:py-16 bg-white">
+    <div class="site-container grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-8">
+        <!-- Quick Jump Table of Contents -->
+        <nav
+          aria-label="Article table of contents"
+          class="rounded-2xl bg-gray-50 border border-gray-200 p-5 mb-8"
+        >
+          <p class="text-xs font-extrabold uppercase tracking-wider text-gray-700 mb-2.5">
+            In This Technical Guide
+          </p>
+          <ol class="list-decimal pl-5 space-y-1.5 text-sm font-semibold text-blue-800">
+            {
+              post.sections.map((sec) => (
+                <li>
+                  <a href={`#${sec.id}`} class="hover:underline underline-offset-4">
+                    {sec.heading}
+                  </a>
+                </li>
+              ))
+            }
+            {post.faqs.length > 0 && (
+              <li>
+                <a href="#post-faqs" class="hover:underline underline-offset-4">
+                  Frequently Asked Questions
+                </a>
+              </li>
+            )}
+            <li>
+              <a href="#sources-and-references" class="hover:underline underline-offset-4">
+                Sources &amp; Technical References ({post.citations.length})
+              </a>
+            </li>
+          </ol>
+        </nav>
+
+        <!-- Main Prose Sections -->
+        <div class="prose-content">
+          {
+            post.sections.map((sec) => (
+              <section aria-labelledby={sec.id}>
+                <h2 id={sec.id}>{sec.heading}</h2>
+                {sec.paragraphs.map((p) => (
+                  <p set:html={p} />
+                ))}
+                {sec.table && (
+                  <div class="overflow-x-auto">
+                    <table>
+                      <thead>
+                        <tr>
+                          {sec.table.headers.map((h) => (
+                            <th scope="col">{h}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {sec.table.rows.map((row) => (
+                          <tr>
+                            {row.map((cell, cIdx) =>
+                              cIdx === 0 ? (
+                                <th scope="row" set:html={cell} />
+                              ) : (
+                                <td set:html={cell} />
+                              )
+                            )}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+                {sec.listItems &&
+                  (sec.orderedList ? (
+                    <ol>
+                      {sec.listItems.map((li) => (
+                        <li set:html={li} />
+                      ))}
+                    </ol>
+                  ) : (
+                    <ul>
+                      {sec.listItems.map((li) => (
+                        <li set:html={li} />
+                      ))}
+                    </ul>
+                  ))}
+              </section>
+            ))
+          }
+        </div>
+
+        <!-- Contextual Core Page Conversion Box -->
+        <div class="my-10 rounded-2xl border-2 border-blue-600 bg-blue-50/50 p-6 sm:p-7 space-y-3">
+          <h2 class="text-xl font-extrabold text-gray-900">
+            {post.coreCta.heading}
+          </h2>
+          <p class="text-gray-800 text-sm sm:text-base leading-relaxed">
+            {post.coreCta.body}
+          </p>
+          <div class="pt-1 flex flex-wrap gap-3">
+            <a href={post.coreCta.linkHref} class="btn-primary text-sm">
+              {post.coreCta.linkLabel} →
+            </a>
+            <a
+              href={trialUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-whatsapp text-sm"
+            >
+              Request Free Trial on WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Visible FAQs (matching FAQPage schema) -->
+        {
+          post.faqs.length > 0 && (
+            <section class="mt-10 pt-8 border-t border-gray-200" aria-labelledby="post-faqs">
+              <h2 id="post-faqs" class="text-2xl font-extrabold text-gray-900 mb-5">
+                Frequently Asked Questions
+              </h2>
+              <div class="space-y-3.5">
+                {post.faqs.map((faq, idx) => (
+                  <details
+                    class="group rounded-2xl border border-gray-200 bg-gray-50/70 open:bg-white open:shadow-sm"
+                    open={idx === 0}
+                  >
+                    <summary class="cursor-pointer list-none px-5 py-4 flex items-center justify-between gap-3 font-bold text-gray-900 text-base">
+                      <span>{faq.question}</span>
+                      <span
+                        aria-hidden="true"
+                        class="shrink-0 w-6 h-6 rounded-full bg-blue-100 text-blue-800 inline-flex items-center justify-center font-extrabold transition-transform group-open:rotate-45"
+                      >
+                        +
+                      </span>
+                    </summary>
+                    <div class="px-5 pb-4 pt-1 text-gray-800 text-sm sm:text-base leading-relaxed border-t border-gray-100">
+                      {faq.answer}
+                    </div>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )
+        }
+
+        <!-- Sources & Citations Box (Section 6C: 3-4 working, credible citations per post) -->
+        <section
+          class="mt-10 pt-8 border-t border-gray-200"
+          aria-labelledby="sources-and-references"
+        >
+          <h2 id="sources-and-references" class="text-xl font-extrabold text-gray-900 mb-3">
+            Sources &amp; Technical References
+          </h2>
+          <ol class="list-decimal pl-5 space-y-2 text-sm text-gray-800">
+            {
+              post.citations.map((cit) => (
+                <li>
+                  <span class="font-semibold text-gray-900">{cit.publisher}:</span>{' '}
+                  <a
+                    href={cit.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-blue-700 hover:text-blue-900 underline underline-offset-3 break-words"
+                  >
+                    {cit.title}
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+        </section>
+      </div>
+
+      <!-- SIDEBAR -->
+      <aside class="lg:col-span-4 space-y-6">
+        <div class="rounded-2xl border border-gray-200 bg-gray-50 p-6 shadow-sm space-y-4">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-blue-800">
+            {SITE.brandName} · USA Plans
+          </p>
+          <h2 class="text-xl font-extrabold text-gray-900">
+            Test Live 4K &amp; FHD Streams on Your Own TV
+          </h2>
+          <p class="text-sm text-gray-700 leading-relaxed">
+            Every Standard ($13.99/mo) and Premium ($16.99/mo) plan supports M3U &amp; MAG Format, Xtream Codes API, TV Guide (EPG), and 1 to 5 simultaneous devices.
+          </p>
+          <div class="space-y-2.5 pt-1">
+            <a
+              href={trialUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-whatsapp w-full text-center text-sm"
+            >
+              Get Free Trial on WhatsApp
+            </a>
+            <a href="/#pricing" class="btn-outline-blue w-full text-center text-sm">
+              Compare 1–5 Device Pricing
+            </a>
+            <a
+              href={contactUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block text-center text-xs font-semibold text-blue-800 hover:underline pt-1"
+            >
+              Ask Technical Support on WhatsApp →
+            </a>
+          </div>
+        </div>
+
+        {
+          relatedPosts.length > 0 && (
+            <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+              <h2 class="text-base font-extrabold text-gray-900 mb-3">
+                More in {categoryName}
+              </h2>
+              <ul class="space-y-3 text-sm">
+                {relatedPosts.map((rp) => (
+                  <li class="border-b border-gray-100 pb-2.5 last:border-0 last:pb-0">
+                    <a
+                      href={`/blog/${rp.slug}/`}
+                      class="font-bold text-blue-800 hover:text-blue-950 hover:underline"
+                    >
+                      {rp.h1}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <div class="mt-4 pt-3 border-t border-gray-100">
+                <a
+                  href={`/blog/category/${post.categorySlug}/`}
+                  class="text-xs font-bold text-gray-800 hover:text-blue-700"
+                >
+                  View all {categoryName} guides →
+                </a>
+              </div>
+            </div>
+          )
+        }
+      </aside>
+    </div>
+  </article>
+</BaseLayout>

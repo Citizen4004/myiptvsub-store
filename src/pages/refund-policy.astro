@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE, getGeneralWhatsAppUrl, getTrialWhatsAppUrl } from '../data/site';
+
+// Title: 55 chars | Meta description: 152 chars
+const title = 'Subscription Refund Policy & Eligibility | My IPTV Subs';
+const description =
+  'Read the My IPTV Subs refund policy covering eligibility windows, technical troubleshooting steps, multi-device plan adjustments, and WhatsApp requests.';
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Refund Policy', path: '/refund-policy/' },
+];
+
+const contactUrl = getGeneralWhatsAppUrl();
+const trialUrl = getTrialWhatsAppUrl();
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/refund-policy/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="hero-gradient py-14 sm:py-16">
+    <div class="site-container">
+      <Breadcrumbs items={breadcrumbs} dark={true} />
+      <div class="max-w-3xl space-y-4">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-white/15 text-amber-300 text-xs font-extrabold uppercase tracking-wider">
+          Billing &amp; Guarantee Terms
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-black text-white leading-tight">
+          {SITE.brandName} Subscription Refund Policy
+        </h1>
+        <p class="text-blue-100 text-base sm:text-lg leading-relaxed">
+          This policy defines when Standard and Premium IPTV orders qualify for a refund, how our technical team troubleshoots verifiable server or credential defects first, and how to submit a request over WhatsApp.
+        </p>
+        <div class="pt-2 flex flex-wrap gap-3.5">
+          <a
+            href={contactUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-whatsapp"
+          >
+            Contact Billing Support on WhatsApp
+          </a>
+          <a
+            href={trialUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-outline-light"
+          >
+            Test via Free Trial Before Paying
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="site-container max-w-4xl prose-content">
+      <h2 id="test-before-subscribing-recommendation">
+        1. Free Trial Evaluation Before Purchase
+      </h2>
+      <p>
+        Because home internet routing, television operating systems, and household Wi-Fi conditions vary across the United States, <strong>{SITE.brandName}</strong> strongly encourages new customers to request a free trial over WhatsApp before purchasing a 1-month, 3-month, 6-month, or 12-month subscription. Testing first lets you confirm channel availability on our <a href="/usa-iptv-channels-list/">USA IPTV channels list</a> and verify player playback on your actual television without spending a cent.
+      </p>
+
+      <h2 id="refund-eligibility-conditions">
+        2. When a Paid Subscription Qualifies for a Refund
+      </h2>
+      <p>
+        Paid Standard ($13.99 to $184.99 USD) and Premium ($16.99 to $224.99 USD) subscriptions purchased through <strong>{SITE.domain}</strong> are eligible for a full refund within <strong>72 hours (3 calendar days)</strong> of initial credential delivery when all of the following conditions apply:
+      </p>
+      <ul>
+        <li>
+          <strong>Unresolved Service-Side Failure:</strong> Your assigned Xtream Codes API line, M3U URL, or MAG portal fails to authenticate or deliver working streams due to a verifiable server-side issue on our network.
+        </li>
+        <li>
+          <strong>Good-Faith Troubleshooting Cooperation:</strong> You contact our live support desk on WhatsApp at <strong>{SITE.phoneDisplay}</strong> within the 72-hour window and allow our technicians to verify your Server URL formatting, issue a fresh line reset, or walk through steps in our <a href="/usa-iptv-player-setup-guide/">USA IPTV player setup guide</a>.
+        </li>
+        <li>
+          <strong>First-Time Order Scope:</strong> The request applies to an initial subscription purchase rather than a subsequent renewal of a previously tested account.
+        </li>
+      </ul>
+
+      <h2 id="non-refundable-situations">
+        3. Situations Outside Refund Coverage
+      </h2>
+      <p>
+        Digital streaming credentials cannot be reclaimed once issued and used beyond the initial verification window. Refunds are not granted in the following cases:
+      </p>
+      <ul>
+        <li>
+          <strong>Requests Submitted After 72 Hours:</strong> Orders where more than 72 hours have passed since activation credentials were delivered in WhatsApp.
+        </li>
+        <li>
+          <strong>Incompatible Hardware or Unmet Bandwidth:</strong> Attempting to install Android APK files onto incompatible closed hardware (such as Roku OS without using an external HDMI stick or casting) or attempting 4K UHD playback on internet connections below recommended throughput (15 Mbps for FHD, 25+ Mbps for 4K).
+        </li>
+        <li>
+          <strong>Third-Party App Software Licenses:</strong> Separate payments made directly to independent player developers (such as TiviMate Companion, UHF Pro, Smart IPTV `siptv.app` €5.49 MAC activations, or IBO Player device keys). {SITE.brandName} does not own or bill for third-party media player licenses.
+        </li>
+        <li>
+          <strong>Account Sharing &amp; Terms Violations:</strong> Credentials suspended for exceeding the purchased 1-to-5 simultaneous device limit through public restreaming or unauthorized credential redistribution under our <a href="/terms-of-service/">Terms of Service</a>.
+        </li>
+      </ul>
+
+      <h2 id="plan-adjustments-and-device-upgrades">
+        4. Tier Upgrades &amp; Multi-Device Changes
+      </h2>
+      <p>
+        If you accidentally ordered a 1-Device plan when your household needed 2 to 5 simultaneous screens—or if you chose Standard and want to step up to Premium 4K—you do not need to cancel and start over. Message our WhatsApp support desk and you can apply the remaining credit difference directly toward the upgraded tier or device column on our <a href="/#pricing">USA pricing table</a>.
+      </p>
+
+      <h2 id="how-to-request-a-refund-on-whatsapp">
+        5. How to Submit a Refund Request
+      </h2>
+      <p>
+        Because WhatsApp is our sole customer support and billing channel, submit any refund inquiry by messaging <strong>{SITE.phoneDisplay}</strong> from the same WhatsApp number used to place your order. Include your subscription username or MAC address and a brief summary (or photo) of the error encountered on screen. Approved refunds are returned to the original payment method within 3 to 5 business days depending on your financial institution's settlement schedule.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

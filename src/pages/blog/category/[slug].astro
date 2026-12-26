@@ -1,0 +1,153 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import { BLOG_CATEGORIES, type BlogCategory } from '../../../data/blogCategories';
+import { ALL_BLOG_POSTS } from '../../../data/blogPosts';
+import { SITE, getTrialWhatsAppUrl } from '../../../data/site';
+
+export function getStaticPaths() {
+  return BLOG_CATEGORIES.map((category) => ({
+    params: { slug: category.slug },
+    props: { category },
+  }));
+}
+
+interface Props {
+  category: BlogCategory;
+}
+
+const { category } = Astro.props;
+const posts = ALL_BLOG_POSTS.filter((p) => p.categorySlug === category.slug);
+const otherCategories = BLOG_CATEGORIES.filter((c) => c.slug !== category.slug);
+const trialUrl = getTrialWhatsAppUrl();
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Blog', path: '/blog/' },
+  { name: category.name, path: `/blog/category/${category.slug}/` },
+];
+---
+
+<BaseLayout
+  title={category.title}
+  description={category.metaDescription}
+  canonicalPath={`/blog/category/${category.slug}/`}
+  breadcrumbs={breadcrumbs}
+>
+  <section class="hero-gradient py-14 sm:py-18">
+    <div class="site-container">
+      <Breadcrumbs items={breadcrumbs} dark={true} />
+      <div class="max-w-3xl space-y-4">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-white/15 text-amber-300 text-xs font-extrabold uppercase tracking-wider">
+          Topic Cluster · {posts.length} Published Guides
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-black text-white leading-tight">
+          {category.h1}
+        </h1>
+        <p class="text-blue-100 text-base sm:text-lg leading-relaxed">
+          {category.takeaway}
+        </p>
+        <div class="pt-2 flex flex-wrap gap-3.5">
+          <a
+            href={trialUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-whatsapp"
+          >
+            Request Free Trial on WhatsApp
+          </a>
+          <a href="/blog/" class="btn-outline-light">
+            ← All Blog Categories
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14 bg-white">
+    <div class="site-container space-y-12">
+      <!-- Category Posts Grid -->
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-6">
+          Articles in {category.name}
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {
+            posts.map((post) => (
+              <article class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between text-xs text-gray-600 font-semibold mb-3">
+                    <span>Published {post.datePublished}</span>
+                    <span>{post.readingMinutes} min read</span>
+                  </div>
+                  <h3 class="text-lg sm:text-xl font-extrabold text-gray-900 leading-snug mb-2.5">
+                    <a
+                      href={`/blog/${post.slug}/`}
+                      class="hover:text-blue-700 transition-colors"
+                    >
+                      {post.h1}
+                    </a>
+                  </h3>
+                  <p class="text-sm text-gray-700 leading-relaxed mb-4">
+                    {post.takeaway}
+                  </p>
+                </div>
+                <div class="pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-semibold">
+                  <span class="text-gray-600">By {SITE.brandName}</span>
+                  <a
+                    href={`/blog/${post.slug}/`}
+                    class="text-blue-700 hover:text-blue-900 underline-offset-4 hover:underline"
+                  >
+                    Read Full Guide →
+                  </a>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Category Editorial Overview & Core Page Links (ensures 500+ words on every category hub) -->
+      <div class="max-w-4xl prose-content border-t border-gray-200 pt-10">
+        <h2 id={`${category.slug}-overview`}>
+          Why {category.name} Matters for US Streaming Households
+        </h2>
+        {category.introParagraphs.map((para) => <p>{para}</p>)}
+
+        <h3 id={`${category.slug}-recommended-next-steps`}>
+          Recommended Core Resources on {SITE.domain}
+        </h3>
+        <ul>
+          {
+            category.coreLinks.map((lnk) => (
+              <li>
+                {lnk.context} You can{' '}
+                <a href={lnk.href}>{lnk.label}</a> anytime.
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Sibling Category Hubs -->
+      <div class="border-t border-gray-200 pt-10">
+        <h2 class="text-xl font-extrabold text-gray-900 mb-4">
+          Explore Other Guide Categories
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {
+            otherCategories.map((sib) => (
+              <a
+                href={`/blog/category/${sib.slug}/`}
+                class="block p-4 rounded-2xl border border-gray-200 bg-gray-50 hover:border-blue-600 transition-colors"
+              >
+                <p class="font-bold text-gray-900">{sib.name} →</p>
+                <p class="text-xs text-gray-700 mt-1">{sib.takeaway}</p>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

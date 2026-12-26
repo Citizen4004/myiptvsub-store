@@ -1,0 +1,159 @@
+---
+import {
+  SITE,
+  NAV_LINKS,
+  LEGAL_LINKS,
+  getGeneralWhatsAppUrl,
+  getTrialWhatsAppUrl,
+} from '../data/site';
+
+const contactWaUrl = getGeneralWhatsAppUrl();
+const trialWaUrl = getTrialWhatsAppUrl();
+---
+
+<footer class="site-footer mt-auto">
+  <div class="site-container py-14">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div class="space-y-4">
+        <a href="/" class="inline-block bg-white/95 rounded-xl px-3.5 py-2">
+          <img
+            src={SITE.logoPath}
+            alt={`${SITE.brandName} Logo`}
+            width="172"
+            height="44"
+            loading="lazy"
+            decoding="async"
+            class="h-10 w-auto object-contain"
+          />
+        </a>
+        <p class="text-white/90 text-sm leading-relaxed">
+          {SITE.description}
+        </p>
+        <div class="pt-1">
+          <a
+            href={trialWaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-whatsapp text-sm w-full sm:w-auto"
+          >
+            Request Free Trial via WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-white font-semibold text-base uppercase tracking-wider mb-4">
+          Core Pages
+        </h2>
+        <ul class="space-y-2.5 text-sm">
+          {
+            NAV_LINKS.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="text-white/90 hover:text-white underline-offset-4 hover:underline"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-white font-semibold text-base uppercase tracking-wider mb-4">
+          Guides & Policies
+        </h2>
+        <ul class="space-y-2.5 text-sm">
+          <li>
+            <a
+              href="/blog/category/players-and-apps/"
+              class="text-white/90 hover:text-white underline-offset-4 hover:underline"
+            >
+              Players & Apps Guides
+            </a>
+          </li>
+          <li>
+            <a
+              href="/blog/category/devices-and-setup/"
+              class="text-white/90 hover:text-white underline-offset-4 hover:underline"
+            >
+              Devices & Setup Hubs
+            </a>
+          </li>
+          <li>
+            <a
+              href="/blog/category/buying-and-trials/"
+              class="text-white/90 hover:text-white underline-offset-4 hover:underline"
+            >
+              Buying & Trials Guides
+            </a>
+          </li>
+          <li>
+            <a
+              href="/blog/category/streaming-tech/"
+              class="text-white/90 hover:text-white underline-offset-4 hover:underline"
+            >
+              Streaming Tech & 4K
+            </a>
+          </li>
+          {
+            LEGAL_LINKS.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="text-white/90 hover:text-white underline-offset-4 hover:underline"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-white font-semibold text-base uppercase tracking-wider mb-4">
+          Brand & Support Facts
+        </h2>
+        <ul class="space-y-2.5 text-sm text-white/90">
+          <li>
+            <span class="font-semibold text-white">Organization:</span> {SITE.brandName}
+          </li>
+          <li>
+            <span class="font-semibold text-white">Domain:</span> {SITE.domain}
+          </li>
+          <li>
+            <span class="font-semibold text-white">Market Served:</span> {SITE.market}
+          </li>
+          <li>
+            <span class="font-semibold text-white">WhatsApp / Phone:</span> {SITE.phoneDisplay}
+          </li>
+          <li>
+            <span class="font-semibold text-white">Reference Email:</span> {SITE.email}
+          </li>
+        </ul>
+        <div class="mt-5">
+          <a
+            href={contactWaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-outline-light text-sm w-full text-center"
+          >
+            Chat on WhatsApp Now
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-white/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/85">
+      <p>
+        &copy; {SITE.brandName} ({SITE.domain}). Published by {SITE.brandName} for {SITE.market} viewers.
+      </p>
+      <p>
+        All orders, trial activations, and live support run exclusively through WhatsApp ({SITE.phoneDisplay}).
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,261 @@
+---
+import {
+  DURATION_CARDS,
+  PRICING_MATRIX,
+  DEVICE_COUNTS,
+  SHARED_FEATURES,
+  TIER_SPECIFIC_FEATURES,
+  formatUSD,
+  type PlanTier,
+} from '../data/pricing';
+import { getPlanWhatsAppUrl, getTrialWhatsAppUrl } from '../data/site';
+
+const tiers: PlanTier[] = ['Standard', 'Premium'];
+const trialUrl = getTrialWhatsAppUrl();
+---
+
+<section id="pricing" class="py-16 sm:py-20 section-surface">
+  <div class="site-container pricing-root" data-tier="Premium" id="pricing-switcher-root">
+    <div class="text-center max-w-3xl mx-auto mb-10">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-blue-100 text-blue-900 font-bold text-xs uppercase tracking-wider mb-3">
+        Transparent USD Subscription Rates
+      </span>
+      <h2 id="usa-iptv-pricing-plans" class="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-3">
+        USA IPTV Subscription Plans & Multi-Device Pricing
+      </h2>
+      <p class="text-gray-700 text-lg">
+        Switch between Standard and Premium below to compare 1-device monthly cards and multi-room packages for up to 5 simultaneous screens. Every order activates directly over WhatsApp with zero hidden box fees.
+      </p>
+
+      <!-- Standard / Premium Switcher -->
+      <div
+        class="mt-7 inline-flex flex-col sm:flex-row items-stretch sm:items-center w-full sm:w-auto max-w-md sm:max-w-none p-1.5 rounded-2xl sm:rounded-full bg-white border border-gray-300 shadow-sm gap-1 sm:gap-0"
+        role="group"
+        aria-label="Select Standard or Premium IPTV plan tier"
+      >
+        <button
+          type="button"
+          data-select-tier="Standard"
+          aria-pressed="false"
+          class="tier-btn-standard cursor-pointer px-5 sm:px-6 py-2.5 rounded-xl sm:rounded-full text-sm sm:text-base font-bold transition-all"
+        >
+          Standard Plan (+17K Channels)
+        </button>
+        <button
+          type="button"
+          data-select-tier="Premium"
+          aria-pressed="true"
+          class="tier-btn-premium cursor-pointer px-5 sm:px-6 py-2.5 rounded-xl sm:rounded-full text-sm sm:text-base font-bold transition-all"
+        >
+          Premium 4K Plan (+33K Channels)
+        </button>
+      </div>
+    </div>
+
+    {
+      tiers.map((tier) => {
+        const panelClass =
+          tier === 'Standard' ? 'tier-panel-standard' : 'tier-panel-premium';
+        const tierSpecific = TIER_SPECIFIC_FEATURES[tier];
+        return (
+          <div class={panelClass} data-tier-panel={tier}>
+            <!-- 4 Duration 1-Device Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+              {DURATION_CARDS.map((card) => {
+                const oneDevicePrice = PRICING_MATRIX[tier][card.duration][1];
+                const perMonth =
+                  tier === 'Standard' ? card.standardPerMonth : card.premiumPerMonth;
+                const waHref = getPlanWhatsAppUrl(card.duration, tier, 1);
+                const isFeatured = Boolean(card.featured);
+
+                return (
+                  <article
+                    class={`relative rounded-2xl bg-white p-6 flex flex-col justify-between transition-shadow ${
+                      isFeatured
+                        ? 'border-2 border-blue-600 shadow-xl ring-4 ring-blue-600/10'
+                        : 'border border-gray-200 shadow-md hover:shadow-lg'
+                    }`}
+                  >
+                    <div>
+                      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <span
+                          class={`inline-block px-3 py-1 rounded-full text-xs font-extrabold tracking-wide ${
+                            card.badge.startsWith('SAVE')
+                              ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                              : 'bg-gray-100 text-gray-800'
+                          }`}
+                        >
+                          {card.badge}
+                        </span>
+                        {card.highlightBadge && (
+                          <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-orange-700 text-white tracking-wide">
+                            {card.highlightBadge}
+                          </span>
+                        )}
+                      </div>
+
+                      <h3 class="text-xl font-extrabold text-gray-900">
+                        {card.duration} {tier}
+                      </h3>
+                      <p class="text-xs font-semibold text-gray-600 mt-0.5">
+                        1 Device Connection
+                      </p>
+
+                      <div class="mt-4 pb-4 border-b border-gray-200">
+                        <div class="flex items-baseline gap-1.5">
+                          <span class="text-4xl font-black text-gray-900">
+                            {formatUSD(oneDevicePrice)}
+                          </span>
+                          <span class="text-sm font-semibold text-gray-600">USD</span>
+                        </div>
+                        <p class="text-sm font-semibold text-blue-700 mt-1 min-h-[1.25rem]">
+                          {perMonth ? `Equivalent to ${perMonth}` : 'Single-month billing'}
+                        </p>
+                      </div>
+
+                      <ul class="mt-4 space-y-2 text-sm text-gray-800">
+                        {tierSpecific.map((feat) => (
+                          <li class="flex items-start gap-2 font-semibold text-gray-900">
+                            <span class="text-emerald-700 font-bold" aria-hidden="true">
+                              ✓
+                            </span>
+                            <span>{feat}</span>
+                          </li>
+                        ))}
+                        {SHARED_FEATURES.map((feat) => (
+                          <li class="flex items-start gap-2">
+                            <span class="text-blue-700 font-bold" aria-hidden="true">
+                              ✓
+                            </span>
+                            <span>{feat}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div class="mt-6 pt-2">
+                      <a
+                        href={waHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class={`w-full text-center ${
+                          isFeatured ? 'btn-whatsapp' : 'btn-primary'
+                        }`}
+                      >
+                        Subscribe via WhatsApp
+                      </a>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+
+            <!-- Multi-Device Pricing Table (1 to 5 Devices) -->
+            <div class="bg-white rounded-2xl border border-gray-200 shadow-md overflow-hidden">
+              <div class="px-6 py-5 bg-gray-900 text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div>
+                  <h3 class="text-lg sm:text-xl font-extrabold">
+                    {tier} Plan Multi-Device Pricing Table (1 to 5 Simultaneous Devices)
+                  </h3>
+                  <p class="text-gray-300 text-sm">
+                    Select any price below to pre-fill your exact {tier} duration and device count on WhatsApp. Maximum 5 devices per plan.
+                  </p>
+                </div>
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-blue-600 text-white text-xs font-bold self-start sm:self-center">
+                  {tier} Tier Active
+                </span>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-gray-100 border-b border-gray-200 text-gray-900 text-sm">
+                      <th scope="col" class="py-3.5 px-4 font-extrabold">
+                        Duration
+                      </th>
+                      {DEVICE_COUNTS.map((count) => (
+                        <th scope="col" class="py-3.5 px-4 font-extrabold text-center">
+                          {count} {count === 1 ? 'Device' : 'Devices'}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-gray-200 text-sm sm:text-base">
+                    {DURATION_CARDS.map((card) => (
+                      <tr class="hover:bg-blue-50/40 transition-colors">
+                        <th scope="row" class="py-4 px-4 font-bold text-gray-900 whitespace-nowrap">
+                          <span>{card.duration}</span>
+                          {card.badge.startsWith('SAVE') && (
+                            <span class="ml-2 inline-block px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">
+                              {card.badge}
+                            </span>
+                          )}
+                        </th>
+                        {DEVICE_COUNTS.map((devices) => {
+                          const amount = PRICING_MATRIX[tier][card.duration][devices];
+                          const cellWaUrl = getPlanWhatsAppUrl(card.duration, tier, devices);
+                          const unitWord = devices === 1 ? 'Device' : 'Devices';
+                          return (
+                            <td class="py-3.5 px-3 text-center">
+                              <a
+                                href={cellWaUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`Subscribe to ${card.duration} ${tier} plan for ${devices} ${unitWord} at ${formatUSD(amount)}`}
+                                class="inline-flex flex-col items-center justify-center px-3 py-1.5 rounded-xl border border-blue-200 bg-blue-50/60 hover:bg-blue-600 hover:text-white hover:border-blue-600 text-blue-900 font-bold transition-colors min-w-[88px]"
+                              >
+                                <span>{formatUSD(amount)}</span>
+                                <span class="text-[11px] font-medium opacity-85">
+                                  Order →
+                                </span>
+                              </a>
+                            </td>
+                          );
+                        })}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        );
+      })
+    }
+
+    <div class="mt-8 text-center flex flex-col sm:flex-row items-center justify-center gap-4">
+      <p class="text-gray-700 text-sm sm:text-base font-medium">
+        Want to check channel stability on your own TV and broadband connection before choosing a tier?
+      </p>
+      <a
+        href={trialUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-outline-blue text-sm shrink-0"
+      >
+        Request a Free Trial on WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    const root = document.getElementById('pricing-switcher-root');
+    if (!root) return;
+    const buttons = root.querySelectorAll('[data-select-tier]');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tier = btn.getAttribute('data-select-tier');
+        if (!tier) return;
+        root.setAttribute('data-tier', tier);
+        buttons.forEach((b) => {
+          b.setAttribute(
+            'aria-pressed',
+            b.getAttribute('data-select-tier') === tier ? 'true' : 'false'
+          );
+        });
+      });
+    });
+  })();
+</script>

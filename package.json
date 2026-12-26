@@ -1,0 +1,19 @@
+{
+  "name": "myiptvsub-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "My IPTV Subs (myiptvsub.store) - USA Live TV & 4K Streaming Subscriptions",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.1.1",
+    "@fontsource/poppins": "^5.1.1",
+    "@tailwindcss/vite": "^4.1.0",
+    "astro": "^5.5.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

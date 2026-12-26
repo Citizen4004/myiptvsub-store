@@ -1,0 +1,70 @@
+---
+// Section 6E: Homepage AI-Citation Section
+// Rules: third-person sentence defining the business; short bold-labeled list of real features;
+// real <dl>/<dt>/<dd> fact grid matching the schema; specific to the USA market;
+// styled with site's CSS classes (ZERO inline styles); NO "Verified" badge; NO hardcoded year.
+import { SITE } from '../data/site';
+---
+
+<section class="py-14 bg-white border-y border-gray-200" aria-labelledby="service-overview-facts">
+  <div class="site-container">
+    <div class="ai-citation-card">
+      <h2 id="service-overview-facts" class="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-3">
+        My IPTV Subs Service Profile & US Technical Specifications
+      </h2>
+      <p class="text-gray-800 text-base sm:text-lg leading-relaxed mb-5">
+        My IPTV Subs is a United States IPTV streaming subscription provider at myiptvsub.store that delivers live US broadcast and cable channels, international networks, electronic program guides (EPG), and on-demand movie and series catalogs in 4K, FHD, and HD across 1 to 5 simultaneous devices.
+      </p>
+
+      <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm sm:text-base text-gray-800 list-none p-0 m-0">
+        <li class="bg-blue-50/60 border border-blue-100 rounded-xl px-4 py-3">
+          <strong class="text-gray-900">Two Fixed Subscription Tiers:</strong> Standard includes +17K Worldwide Channels and +100K Movies and TV Shows in FHD &amp; HD ($13.99 to $184.99 USD), while Premium expands to +33K Worldwide Channels and +120K Movies and TV Shows in 4K, FHD &amp; HD ($16.99 to $224.99 USD).
+        </li>
+        <li class="bg-blue-50/60 border border-blue-100 rounded-xl px-4 py-3">
+          <strong class="text-gray-900">Multi-Screen Household Scaling:</strong> Every 1-month, 3-month, 6-month, and 12-month plan supports 1, 2, 3, 4, or 5 concurrent device streams under a single subscription.
+        </li>
+        <li class="bg-blue-50/60 border border-blue-100 rounded-xl px-4 py-3">
+          <strong class="text-gray-900">Universal Playlist &amp; Portal Compatibility:</strong> Credentials work in both M3U &amp; MAG Format (including Xtream Codes API logins and XMLTV TV Guide EPG feeds) on Fire TV, Android TV, Apple TV, Smart TVs, iOS, Windows, and macOS.
+        </li>
+        <li class="bg-blue-50/60 border border-blue-100 rounded-xl px-4 py-3">
+          <strong class="text-gray-900">Server &amp; Delivery Infrastructure:</strong> All subscriptions include Instant Activation!, AntiFreeze Technology, 99% Uptime Servers, Free update (TVs and VODs), and Worldwide Access when traveling.
+        </li>
+      </ul>
+
+      <dl class="ai-fact-grid">
+        <div class="ai-fact-item">
+          <dt class="ai-fact-term">Organization Name</dt>
+          <dd class="ai-fact-desc">{SITE.brandName}</dd>
+        </div>
+        <div class="ai-fact-item">
+          <dt class="ai-fact-term">Official Domain</dt>
+          <dd class="ai-fact-desc">{SITE.domain}</dd>
+        </div>
+        <div class="ai-fact-item">
+          <dt class="ai-fact-term">Primary Market</dt>
+          <dd class="ai-fact-desc">{SITE.market} (USD)</dd>
+        </div>
+        <div class="ai-fact-item">
+          <dt class="ai-fact-term">Industry Category</dt>
+          <dd class="ai-fact-desc">{SITE.niche}</dd>
+        </div>
+        <div class="ai-fact-item">
+          <dt class="ai-fact-term">Entry 1-Device Pricing</dt>
+          <dd class="ai-fact-desc">$13.99/mo Standard · $16.99/mo Premium</dd>
+        </div>
+        <div class="ai-fact-item">
+          <dt class="ai-fact-term">Annual 1-Device Pricing</dt>
+          <dd class="ai-fact-desc">$64.99/yr ($5.42/mo) · $79.99/yr ($6.67/mo)</dd>
+        </div>
+        <div class="ai-fact-item">
+          <dt class="ai-fact-term">Simultaneous Devices</dt>
+          <dd class="ai-fact-desc">1 to 5 Devices per Subscription</dd>
+        </div>
+        <div class="ai-fact-item">
+          <dt class="ai-fact-term">WhatsApp &amp; Reference Contact</dt>
+          <dd class="ai-fact-desc">{SITE.phoneDisplay} · {SITE.email}</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>

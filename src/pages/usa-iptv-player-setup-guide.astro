@@ -1,0 +1,277 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import FAQAccordion from '../components/FAQAccordion.astro';
+import { getTrialWhatsAppUrl, getGeneralWhatsAppUrl } from '../data/site';
+import { buildFAQSchema, type FAQItem } from '../lib/schema';
+
+// Title: 54 chars | Meta description: 152 chars
+const title = 'USA IPTV Player Setup Guide for All TVs | My IPTV Subs';
+const description =
+  'Step-by-step USA IPTV player setup guide for Fire TV, Android TV, Samsung, LG, Apple TV, iOS, Windows, Mac, and MAG boxes using Xtream API or M3U links.';
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'USA IPTV Player Setup Guide', path: '/usa-iptv-player-setup-guide/' },
+];
+
+const trialUrl = getTrialWhatsAppUrl();
+const contactUrl = getGeneralWhatsAppUrl();
+
+const setupFaqs: FAQItem[] = [
+  {
+    question: 'Should I connect using Xtream Codes API or an M3U Playlist URL?',
+    answer:
+      'Whenever your player supports Xtream Codes API (TiviMate, IPTV Smarters, UHF, IPTVX, XCIPTV), choose Xtream Codes API. It loads channel categories on demand, separates Live TV from Movies and Series automatically, and syncs your TV Guide (EPG) without pasting a second XMLTV link. Use the M3U URL only on apps like VLC or legacy Smart TV portals that accept single playlist links.',
+  },
+  {
+    question: 'Do I have to pay separately for a third-party IPTV player app?',
+    answer:
+      'Many players, including Smarters Player Lite, VLC Media Player, and Kodi PVR IPTV Simple Client, are free to download and stream. Premium client apps such as TiviMate Premium, UHF Pro, or MAC-activated Smart TV apps (like Smart IPTV or IBO Player) charge their own optional software license directly to the app developer, separate from your My IPTV Subs streaming plan.',
+  },
+  {
+    question: 'Why does my player say invalid details or fail to load channels right after typing?',
+    answer:
+      'Remote-control typing mistakes cause over 80% of initial login errors. Confirm that your Server URL starts with http:// (including the exact port number if provided, with no trailing slash at the end), check uppercase versus lowercase letters in your Username and Password, and verify that another television is not already using your active device slot.',
+  },
+  {
+    question: 'Can I install my IPTV player on multiple TVs if I bought a 1-Device plan?',
+    answer:
+      'Yes. You can install player software and save your credentials on your living-room TV, bedroom stick, and smartphone. A 1-Device plan simply means only one of those screens can actively play a video stream at a time; upgrade to a 2-to-5 Device plan if multiple rooms watch simultaneously.',
+  },
+];
+
+const extraSchemas = [buildFAQSchema('/usa-iptv-player-setup-guide/', setupFaqs)];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/usa-iptv-player-setup-guide/"
+  breadcrumbs={breadcrumbs}
+  extraSchemas={extraSchemas}
+>
+  <!-- ABOVE-THE-FOLD HERO WITH PRIMARY CTA -->
+  <section class="hero-gradient py-14 sm:py-18">
+    <div class="site-container">
+      <Breadcrumbs items={breadcrumbs} dark={true} />
+      <div class="max-w-3xl space-y-4">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-white/15 text-amber-300 text-xs font-extrabold uppercase tracking-wider">
+          Cross-Platform Installation Walkthrough
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-black text-white leading-tight">
+          How to Set Up Your USA IPTV Player on Any Television or Device
+        </h1>
+        <!-- Section 6: 1-2 sentence takeaway -->
+        <p class="text-blue-100 text-base sm:text-lg leading-relaxed">
+          This guide walks new and testing subscribers through installing an IPTV media player and entering Xtream Codes API, M3U playlist, or MAG MAC credentials across every major US streaming platform. Follow the section matching your hardware to start watching in about five minutes.
+        </p>
+        <div class="pt-2 flex flex-wrap gap-3.5">
+          <a
+            href={trialUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-whatsapp"
+          >
+            Get Free Trial Credentials on WhatsApp
+          </a>
+          <a href="#device-instructions" class="btn-outline-light">
+            Jump to Device Instructions
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREDENTIAL FORMATS OVERVIEW -->
+  <section class="py-14 bg-white border-b border-gray-200" aria-labelledby="three-iptv-credential-formats">
+    <div class="site-container">
+      <h2 id="three-iptv-credential-formats" class="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-3">
+        Which Login Format Does Your Device Use?
+      </h2>
+      <p class="text-gray-700 text-base sm:text-lg max-w-3xl mb-8">
+        Every <a href="/#pricing" class="text-blue-700 font-semibold underline">My IPTV Subs Standard and Premium plan</a> supports M3U &amp; MAG Format plus Xtream Codes API logins. Pick the connection method recommended for your screen below:
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="rounded-2xl border-2 border-blue-600 bg-blue-50/30 p-6">
+          <span class="inline-block px-2.5 py-0.5 rounded bg-blue-700 text-white text-xs font-bold mb-3">
+            Recommended Default
+          </span>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">1. Xtream Codes API</h3>
+          <p class="text-sm text-gray-800 leading-relaxed">
+            Uses three short fields: <strong>Server URL</strong> (`http://host:port`), <strong>Username</strong>, and <strong>Password</strong>. Syncs Live TV, VOD posters, and your TV Guide (EPG) automatically with fast startup times. See our <a href="/blog/m3u8-playlist-vs-xtream-codes-api/" class="text-blue-700 font-semibold underline">M3U8 vs Xtream Codes benchmark</a>.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-gray-200 bg-gray-50/60 p-6">
+          <span class="inline-block px-2.5 py-0.5 rounded bg-gray-800 text-white text-xs font-bold mb-3">
+            Universal Fallback
+          </span>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">2. M3U / M3U8 Playlist URL</h3>
+          <p class="text-sm text-gray-800 leading-relaxed">
+            A single web URL containing your channel manifest, paired with an XMLTV EPG URL. Best for VLC Media Player on laptops, Kodi PVR IPTV Simple Client, Jellyfin tuners, and legacy Smart TV upload portals.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-gray-200 bg-gray-50/60 p-6">
+          <span class="inline-block px-2.5 py-0.5 rounded bg-emerald-800 text-white text-xs font-bold mb-3">
+            Set-Top Hardware
+          </span>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">3. MAG Portal / MAC Address</h3>
+          <p class="text-sm text-gray-800 leading-relaxed">
+            Used on Infomir MAG boxes (`00:1A:79:...`) and Stalker-compatible set-top receivers. Send our WhatsApp team your device MAC address and enter our Portal URL inside your box's System Settings &gt; Servers menu.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP-BY-STEP PLATFORM GUIDES -->
+  <section id="device-instructions" class="py-16 section-surface" aria-labelledby="platform-by-platform-setup-steps">
+    <div class="site-container space-y-8">
+      <div class="max-w-3xl">
+        <h2 id="platform-by-platform-setup-steps" class="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-3">
+          Platform-by-Platform Installation Steps
+        </h2>
+        <p class="text-gray-700 text-base sm:text-lg">
+          Find your television, streaming stick, phone, or computer below and follow the numbered steps in order.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Fire TV -->
+        <article id="setup-amazon-firestick" class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
+          <h3 class="text-xl font-extrabold text-gray-900 mb-3">
+            A. Amazon Fire TV Stick, Fire TV Cube &amp; Fire OS TVs
+          </h3>
+          <ol class="list-decimal pl-5 space-y-2 text-sm sm:text-base text-gray-800">
+            <li>Open <strong>Settings &gt; My Fire TV &gt; About</strong>, highlight your Fire TV model name, and press the center <strong>Select</strong> button 7 times to reveal <strong>Developer Options</strong>.</li>
+            <li>Go to the Fire TV home screen search icon, install the official <strong>Downloader</strong> app from the Amazon Appstore, then enable <strong>Downloader</strong> under <strong>Settings &gt; My Fire TV &gt; Developer Options &gt; Install Unknown Apps</strong>.</li>
+            <li>Open Downloader to install <strong>TiviMate</strong> or <strong>IPTV Smarters Pro</strong> (delete the `.apk` installer afterward to save flash space; see our <a href="/blog/amazon-fire-tv-iptv-optimization/" class="text-blue-700 font-semibold underline">Fire TV storage &amp; decoder guide</a>).</li>
+            <li>Launch the player, choose <strong>Add Playlist / Login with Xtream Codes API</strong>, and enter the Server URL, Username, and Password from your WhatsApp activation message.</li>
+          </ol>
+        </article>
+
+        <!-- Android TV / Google TV -->
+        <article id="setup-android-google-tv" class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
+          <h3 class="text-xl font-extrabold text-gray-900 mb-3">
+            B. Android TV, Google TV, NVIDIA Shield &amp; Sony Bravia
+          </h3>
+          <ol class="list-decimal pl-5 space-y-2 text-sm sm:text-base text-gray-800">
+            <li>Open the built-in <strong>Google Play Store</strong> on your television or streaming box; no sideloading is needed for Play Store players.</li>
+            <li>Search for and install <strong>TiviMate IPTV Player</strong>, <strong>OTT Navigator</strong>, or <strong>Televizo</strong>.</li>
+            <li>Open the app, select <strong>Add Playlist &gt; Xtream Codes</strong>, and type your credentials using the Google TV mobile remote keyboard on your smartphone to avoid D-pad typos.</li>
+            <li>Enable <strong>Hardware Decoding</strong> and <strong>Auto Frame Rate (AFR)</strong> inside playback settings for smooth 60fps sports feeds.</li>
+          </ol>
+        </article>
+
+        <!-- Samsung & LG Smart TVs -->
+        <article id="setup-samsung-lg-smart-tv" class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
+          <h3 class="text-xl font-extrabold text-gray-900 mb-3">
+            C. Samsung (Tizen) &amp; LG (webOS) Smart TVs
+          </h3>
+          <ol class="list-decimal pl-5 space-y-2 text-sm sm:text-base text-gray-800">
+            <li>Open the <strong>Samsung Apps</strong> store or <strong>LG Content Store</strong> on your television and search for <strong>IPTV Smarters Player</strong>, <strong>IBO Player</strong>, or <strong>Smart IPTV (SIPTV)</strong>.</li>
+            <li>If using IPTV Smarters, open the app and sign in directly with your <strong>Xtream Codes API</strong> credentials.</li>
+            <li>If using a MAC-based app like IBO Player or SIPTV, note the <strong>MAC Address</strong> and Device Key displayed on screen, open the app developer's upload portal on your phone browser, and paste your Xtream or M3U credentials there. Read our <a href="/blog/iptv-smarters-on-samsung-lg-smart-tv/" class="text-blue-700 font-semibold underline">Samsung &amp; LG Smart TV troubleshooting guide</a> for regional store tips.</li>
+            <li>Restart the TV app so your <a href="/usa-iptv-channels-list/" class="text-blue-700 font-semibold underline">USA and worldwide channel groups</a> sync cleanly.</li>
+          </ol>
+        </article>
+
+        <!-- Apple TV / iPhone / iPad -->
+        <article id="setup-apple-tv-ios" class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
+          <h3 class="text-xl font-extrabold text-gray-900 mb-3">
+            D. Apple TV 4K (tvOS), iPhone &amp; iPad (iOS/iPadOS)
+          </h3>
+          <ol class="list-decimal pl-5 space-y-2 text-sm sm:text-base text-gray-800">
+            <li>Open the official Apple <strong>App Store</strong> and download <strong>UHF</strong>, <strong>IPTVX</strong>, <strong>TiviMax</strong>, or <strong>Smarters Player Lite</strong>.</li>
+            <li>Select <strong>Add Playlist &gt; Xtream Codes</strong>, name your profile `My IPTV Subs`, and paste your Server URL, Username, and Password.</li>
+            <li>On Apple TV 4K, open tvOS <strong>Settings &gt; Video and Audio &gt; Match Content</strong> and turn on <strong>Match Frame Rate</strong> for smooth live broadcast motion.</li>
+            <li>Enable iCloud sync inside UHF or IPTVX if you want favorites synced automatically between your iPhone, iPad, and living-room Apple TV (keep simultaneous stream limits in mind).</li>
+          </ol>
+        </article>
+
+        <!-- Windows & Mac -->
+        <article id="setup-windows-macos" class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
+          <h3 class="text-xl font-extrabold text-gray-900 mb-3">
+            E. Windows 10/11 PCs &amp; macOS Laptops
+          </h3>
+          <ol class="list-decimal pl-5 space-y-2 text-sm sm:text-base text-gray-800">
+            <li>Install <strong>Smarters Player Lite</strong> (see our <a href="/blog/smarters-player-lite-vs-pro-pc/" class="text-blue-700 font-semibold underline">Smarters Lite vs Pro PC guide</a>) or download <strong>VLC Media Player</strong> from `videolan.org` ( Apple Silicon Macs can also install universal App Store players like UHF).</li>
+            <li>In Smarters or UHF, sign in with <strong>Xtream Codes API</strong> for full EPG and VOD browsing.</li>
+            <li>In VLC, press `Ctrl+N` (Windows) or `Cmd+N` (Mac) to open <strong>Open Network Stream</strong>, paste your <strong>M3U URL</strong>, and open `View &gt; Playlist` (`Ctrl+L`) to search channels instantaneously.</li>
+          </ol>
+        </article>
+
+        <!-- MAG & Set-Top Boxes -->
+        <article id="setup-mag-formuler" class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
+          <h3 class="text-xl font-extrabold text-gray-900 mb-3">
+            F. Infomir MAG Boxes, Formuler &amp; Roku Notes
+          </h3>
+          <ol class="list-decimal pl-5 space-y-2 text-sm sm:text-base text-gray-800">
+            <li><strong>MAG Receivers:</strong> Send your box's `00:1A:79:...` MAC label from the bottom sticker to our WhatsApp desk when ordering. Then navigate on your TV to <strong>Settings &gt; System Settings &gt; Servers &gt; Portals</strong>, paste the Portal 1 URL we reply with, save, and reboot.</li>
+            <li><strong>Formuler (MYTVOnline 2/3):</strong> Open <strong>Connections &gt; Add Portal</strong>, toggle on "Login Required" (Xtream Codes mode), enter your Portal URL, Username, and Password, and tap Connect.</li>
+            <li><strong>Roku TVs:</strong> Because Roku OS blocks Android APKs, use AirPlay/Screen Mirroring from a phone or plug a $30 Fire TV / Google TV 4K stick into an HDMI port; see our <a href="/blog/iptv-on-roku-workarounds/" class="text-blue-700 font-semibold underline">Roku IPTV workaround guide</a>.</li>
+          </ol>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAST TROUBLESHOOTING CHECKLIST -->
+  <section class="py-16 bg-white" aria-labelledby="common-iptv-setup-troubleshooting">
+    <div class="site-container max-w-4xl prose-content">
+      <h2 id="common-iptv-setup-troubleshooting">
+        How Do You Fix Common Player Setup Errors in Under Two Minutes?
+      </h2>
+      <p>
+        If your application throws an error during your first login or shows a blank guide grid, check these four items before reinstalling software:
+      </p>
+      <ul>
+        <li>
+          <strong>"Failed to Authorize" or HTTP 401/403 Login Rejection:</strong> Verify that your Server URL uses `http://` (not `https://` unless specified), omits any trailing `/` after the port number, and contains zero leading spaces added by TV auto-keyboard suggestions. Our dedicated tutorial on <a href="/blog/iptv-smarters-failed-to-authorize/">fixing IPTV Smarters Failed to Authorize</a> walks through every cause including DNS blocks.
+        </li>
+        <li>
+          <strong>Channels Play Audio Only or Black Video on 4K Feeds:</strong> Open your player's Playback/Decoder menu and switch Video Decoder from <strong>Software</strong> to <strong>Hardware (HW / HW+)</strong> so your device's dedicated HEVC silicon decodes the stream.
+        </li>
+        <li>
+          <strong>TV Guide (EPG) Shows "No Information":</strong> Open Settings &gt; EPG inside your player and tap <strong>Clear EPG &amp; Refresh</strong>. Wait 45 seconds before closing the app so the compressed XMLTV schedule finishes indexing.
+        </li>
+        <li>
+          <strong>Evening Buffering on Home Wi-Fi:</strong> Test the exact same login on your smartphone over 5G cellular data (Wi-Fi turned off). If cellular plays smoothly while Wi-Fi stutters, switch your TV stick from 2.4 GHz to 5 GHz Wi-Fi or wire Ethernet, and switch your device DNS to `1.1.1.1` or `8.8.8.8`.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <FAQAccordion
+    faqs={setupFaqs}
+    heading="IPTV Player Installation FAQs"
+    headingId="iptv-player-installation-faqs"
+  />
+
+  <section class="py-14 cta-band-gradient">
+    <div class="site-container text-center max-w-3xl space-y-4">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+        Need Live Help Configuring Your TV or Streaming Stick?
+      </h2>
+      <p class="text-blue-100 text-base sm:text-lg">
+        Message My IPTV Subs directly on WhatsApp and tell us which television or box you use. We will send exact copy-paste login parameters or issue a free trial line to test right away. You can also browse our <a href="/iptv-usa-faqs/" class="text-amber-300 font-semibold underline">USA IPTV FAQs</a>.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3.5 pt-2">
+        <a
+          href={contactUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-whatsapp"
+        >
+          Get Setup Help on WhatsApp
+        </a>
+        <a href="/#pricing" class="btn-outline-light">
+          View Standard &amp; Premium Plans
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

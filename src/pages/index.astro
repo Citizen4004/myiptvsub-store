@@ -1,0 +1,502 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PricingSection from '../components/PricingSection.astro';
+import AICitationSection from '../components/AICitationSection.astro';
+import FAQAccordion from '../components/FAQAccordion.astro';
+import { SITE, getTrialWhatsAppUrl, getGeneralWhatsAppUrl } from '../data/site';
+import { buildPricingServicesSchema, buildFAQSchema, type FAQItem } from '../lib/schema';
+
+// Title: 55 chars (50-60 rule) | Meta description: 154 chars (140-160 rule)
+const title = 'USA IPTV Subscription & 4K Live TV Plans | My IPTV Subs';
+const description =
+  'Compare USA IPTV subscription plans from $13.99/mo. Stream live US & global TV channels, sports, and 4K/FHD VOD on 1 to 5 devices with instant activation.';
+
+const trialUrl = getTrialWhatsAppUrl();
+const contactUrl = getGeneralWhatsAppUrl();
+
+const homeFaqs: FAQItem[] = [
+  {
+    question: 'What is the difference between the Standard and Premium IPTV plans?',
+    answer:
+      'Both tiers include Instant Activation!, Free update (TVs and VODs), AntiFreeze Technology, TV Guide (EPG), M3U & MAG Format support, 99% Uptime Servers, and Worldwide Access. Standard provides +17K Worldwide Channels and +100K Movies and TV Shows in FHD & HD starting at $13.99/month ($64.99/year for 1 device). Premium expands the catalog to +33K Worldwide Channels and +120K Movies and TV Shows with 4K, FHD & HD feeds starting at $16.99/month ($79.99/year for 1 device).',
+  },
+  {
+    question: 'How many TVs or devices can stream at the same time on one plan?',
+    answer:
+      'Every Standard and Premium duration (1 Month, 3 Months, 6 Months, and 12 Months) can be ordered for 1, 2, 3, 4, or 5 simultaneous devices. You can install your player app on as many gadgets as you own, and your selected device count sets how many screens can actively play video at the exact same moment.',
+  },
+  {
+    question: 'How fast do I receive my IPTV login credentials after ordering?',
+    answer:
+      'Orders and trial requests are handled live over WhatsApp at +1 (209) 755-9199. Once your plan selection is confirmed, your M3U playlist link, Xtream Codes API parameters (Server URL, Username, Password), or MAG portal activation are issued within minutes.',
+  },
+  {
+    question: 'What internet speed do US households need for HD and 4K IPTV?',
+    answer:
+      'A steady 15 Mbps download connection handles a single 1080p FHD live channel, while 25 to 35 Mbps of dedicated throughput per active screen is recommended for 4K UHD and 60fps sports broadcasts. Connecting your living-room box or stick over Ethernet or 5 GHz Wi-Fi prevents wireless packet jitter.',
+  },
+  {
+    question: 'Can I test the channels on my own television before buying a full term?',
+    answer:
+      'Yes. Use any Free Trial button on this page to message My IPTV Subs on WhatsApp without submitting credit card forms or recurring auto-renewal authorizations. You can test local US networks, live sports motion, EPG guide sync, and VOD loading on your actual device first.',
+  },
+  {
+    question: 'Which devices and IPTV player apps work with My IPTV Subs?',
+    answer:
+      'Because every plan supports M3U & MAG Format alongside Xtream Codes API logins, you can stream on Amazon Fire TV Stick, Android TV and Google TV boxes (NVIDIA Shield, Sony Bravia, Onn 4K), Apple TV 4K, iPhone and iPad, Samsung Tizen and LG webOS Smart TVs, Windows PCs, Macs, and Infomir MAG receivers.',
+  },
+];
+
+const extraSchemas = [
+  ...buildPricingServicesSchema(),
+  buildFAQSchema('/', homeFaqs),
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/"
+  extraSchemas={extraSchemas}
+>
+  <!-- HERO SECTION (Above the Fold Primary CTA — matches reference dark navy-to-indigo gradient) -->
+  <section class="hero-gradient py-14 sm:py-20 lg:py-24">
+    <div class="site-container grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/25 text-white text-xs sm:text-sm font-bold tracking-wide">
+          United States Live TV &amp; VOD · 1 to 5 Simultaneous Devices
+        </span>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-black text-white leading-[1.12] tracking-tight">
+          USA IPTV Subscription Plans for Live 4K TV, Sports &amp; On-Demand Streaming
+        </h1>
+
+        <!-- Section 6: 1-2 sentence takeaway right after H1 stating what the page covers and who it is for -->
+        <p class="text-blue-100 text-base sm:text-lg leading-relaxed font-medium">
+          This page outlines Standard and Premium USA IPTV subscription plans, multi-device pricing from 1 to 5 screens, and compatibility specifications for American households replacing expensive cable boxes or stacked streaming bills. Compare real USD rates starting at $13.99 per month or request a free trial directly over WhatsApp.
+        </p>
+
+        <!-- Primary Above-the-Fold CTA + Secondary Anchor -->
+        <div class="pt-2 flex flex-wrap items-center gap-3.5">
+          <a href="#pricing" class="btn-primary text-base px-7 py-3.5 shadow-lg">
+            Compare Plans &amp; Pricing
+          </a>
+          <a
+            href={trialUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-whatsapp text-base px-7 py-3.5 shadow-lg"
+          >
+            Get Free Trial on WhatsApp
+          </a>
+        </div>
+
+        <ul class="pt-3 grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs sm:text-sm text-blue-100 font-semibold">
+          <li class="flex items-center gap-2">
+            <span class="text-amber-300 font-extrabold" aria-hidden="true">✓</span>
+            <span>Instant Activation!</span>
+          </li>
+          <li class="flex items-center gap-2">
+            <span class="text-amber-300 font-extrabold" aria-hidden="true">✓</span>
+            <span>M3U &amp; MAG Format</span>
+          </li>
+          <li class="flex items-center gap-2">
+            <span class="text-amber-300 font-extrabold" aria-hidden="true">✓</span>
+            <span>TV Guide (EPG) Included</span>
+          </li>
+          <li class="flex items-center gap-2">
+            <span class="text-amber-300 font-extrabold" aria-hidden="true">✓</span>
+            <span>AntiFreeze Technology</span>
+          </li>
+          <li class="flex items-center gap-2">
+            <span class="text-amber-300 font-extrabold" aria-hidden="true">✓</span>
+            <span>99% Uptime Servers</span>
+          </li>
+          <li class="flex items-center gap-2">
+            <span class="text-amber-300 font-extrabold" aria-hidden="true">✓</span>
+            <span>Worldwide Access</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Visual Plan Snapshot Card (replaces reference AI image that contained typos/mismatched channel stats) -->
+      <div class="lg:col-span-5">
+        <div class="rounded-3xl bg-white/10 backdrop-blur-sm border border-white/20 p-6 sm:p-7 shadow-2xl space-y-5">
+          <div class="flex items-center justify-between border-b border-white/15 pb-4">
+            <div>
+              <p class="text-xs uppercase tracking-wider text-blue-200 font-bold">
+                Direct US Comparison
+              </p>
+              <p class="text-xl font-extrabold text-white mt-0.5">
+                Two Tiers, Zero Equipment Rentals
+              </p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-amber-400 text-gray-950 text-xs font-black">
+              SAVE UP TO 60%
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3.5">
+            <div class="rounded-2xl bg-white/10 border border-white/15 p-4">
+              <p class="text-xs font-bold text-blue-200 uppercase">Standard Plan</p>
+              <p class="text-2xl font-black text-white mt-1">$13.99<span class="text-sm font-normal text-blue-100">/mo</span></p>
+              <p class="text-xs text-blue-100 mt-1">or $64.99/yr ($5.42/mo)</p>
+              <ul class="mt-3 space-y-1 text-xs text-white/95">
+                <li>• +17K Worldwide Channels</li>
+                <li>• +100K Movies &amp; TV Shows</li>
+                <li>• FHD &amp; HD Channels</li>
+              </ul>
+            </div>
+
+            <div class="rounded-2xl bg-blue-600/35 border-2 border-amber-300/80 p-4">
+              <p class="text-xs font-bold text-amber-300 uppercase">Premium 4K Plan</p>
+              <p class="text-2xl font-black text-white mt-1">$16.99<span class="text-sm font-normal text-blue-100">/mo</span></p>
+              <p class="text-xs text-blue-100 mt-1">or $79.99/yr ($6.67/mo)</p>
+              <ul class="mt-3 space-y-1 text-xs text-white/95">
+                <li>• +33K Worldwide Channels</li>
+                <li>• +120K Movies &amp; TV Shows</li>
+                <li>• 4K, FHD &amp; HD Channels</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-gray-950/55 border border-white/10 p-4 text-xs sm:text-sm text-blue-100">
+            <p class="font-bold text-white mb-1">Compatible Across Your Existing Screens</p>
+            <p>
+              Works on Fire TV Stick, Android TV, Google TV, Apple TV 4K, Samsung &amp; LG Smart TVs, iPhone, iPad, Windows, Mac, and MAG boxes.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORE CAPABILITIES GRID (mirrors reference 6-card feature grid structure with 100% original US-focused copy) -->
+  <section class="py-16 bg-white" aria-labelledby="what-our-us-iptv-service-includes">
+    <div class="site-container">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <h2 id="what-our-us-iptv-service-includes" class="text-2xl sm:text-4xl font-extrabold text-gray-900 mb-3">
+          What Does a My IPTV Subs USA Subscription Include?
+        </h2>
+        <p class="text-gray-700 text-base sm:text-lg">
+          Every subscription combines live American broadcast feeds, regional sports coverage, international channels, and an updated video-on-demand catalog through standard playlist formats that run on hardware you already own.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article class="rounded-2xl border border-gray-200 bg-gray-50/60 p-6 hover:shadow-md transition-shadow">
+          <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center font-black text-lg mb-4" aria-hidden="true">
+            US
+          </div>
+          <h3 id="us-and-international-live-channels" class="text-xl font-bold text-gray-900 mb-2">
+            US Broadcast, Cable &amp; Global Lineups
+          </h3>
+          <p class="text-gray-700 text-sm sm:text-base leading-relaxed">
+            Watch major US network categories, sports channels, news desks, kids programming, and international feeds. Choose +17K Worldwide Channels on Standard or +33K Worldwide Channels on Premium, and inspect categories beforehand on our <a href="/usa-iptv-channels-list/" class="text-blue-700 font-semibold underline">USA IPTV channels list</a>.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-gray-200 bg-gray-50/60 p-6 hover:shadow-md transition-shadow">
+          <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-black text-lg mb-4" aria-hidden="true">
+            4K
+          </div>
+          <h3 id="antifreeze-99-uptime-delivery" class="text-xl font-bold text-gray-900 mb-2">
+            AntiFreeze Routing &amp; 99% Uptime Servers
+          </h3>
+          <p class="text-gray-700 text-sm sm:text-base leading-relaxed">
+            Live television streams leave far less buffer margin than pre-recorded video apps. Our plans run on 99% Uptime Servers equipped with AntiFreeze Technology to keep FHD, HD, and Premium 4K feeds steady through evening prime-time hours.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-gray-200 bg-gray-50/60 p-6 hover:shadow-md transition-shadow">
+          <div class="w-11 h-11 rounded-xl bg-purple-100 text-purple-800 flex items-center justify-center font-black text-lg mb-4" aria-hidden="true">
+            EPG
+          </div>
+          <h3 id="xmltv-electronic-program-guide" class="text-xl font-bold text-gray-900 mb-2">
+            Built-In TV Guide (EPG) Grid
+          </h3>
+          <p class="text-gray-700 text-sm sm:text-base leading-relaxed">
+            Browse upcoming shows, tip-off times, and nightly broadcasts inside a familiar cable-style schedule grid. Every account delivers automatic TV Guide (EPG) data over Xtream Codes API and XMLTV links without hunting for third-party guide files.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-gray-200 bg-gray-50/60 p-6 hover:shadow-md transition-shadow">
+          <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-900 flex items-center justify-center font-black text-lg mb-4" aria-hidden="true">
+            VOD
+          </div>
+          <h3 id="vod-movies-and-series-library" class="text-xl font-bold text-gray-900 mb-2">
+            +100K to +120K Movies &amp; TV Series
+          </h3>
+          <p class="text-gray-700 text-sm sm:text-base leading-relaxed">
+            Alongside live channels, Standard includes +100K Movies and TV Shows while Premium expands to +120K Movies and TV Shows. Both tiers include Free update (TVs and VODs) so new episodes and cinema releases appear automatically when your app syncs.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-gray-200 bg-gray-50/60 p-6 hover:shadow-md transition-shadow">
+          <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center font-black text-lg mb-4" aria-hidden="true">
+            M3U
+          </div>
+          <h3 id="m3u-mag-and-xtream-compatibility" class="text-xl font-bold text-gray-900 mb-2">
+            M3U &amp; MAG Format Flexibility
+          </h3>
+          <p class="text-gray-700 text-sm sm:text-base leading-relaxed">
+            We never lock subscribers into a single proprietary hardware box. Use Xtream Codes API logins, standard M3U playlist links, or MAG MAC portal registration across TiviMate, IPTV Smarters, UHF, VLC, and dedicated set-top receivers.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-gray-200 bg-gray-50/60 p-6 hover:shadow-md transition-shadow">
+          <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-black text-lg mb-4" aria-hidden="true">
+            5x
+          </div>
+          <h3 id="multi-device-and-worldwide-access" class="text-xl font-bold text-gray-900 mb-2">
+            Up to 5 Screens &amp; Worldwide Access
+          </h3>
+          <p class="text-gray-700 text-sm sm:text-base leading-relaxed">
+            Scale a single household plan from 1 screen up to 5 simultaneous devices so family members can watch sports in the living room and a movie upstairs at once. Worldwide Access also keeps your credentials working when traveling outside your home zip code.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ONE PRICING SECTION WITH STANDARD/PREMIUM SWITCHER & 1-5 DEVICE TABLE (Section 7C) -->
+  <PricingSection />
+
+  <!-- FREE TRIAL CALLOUT SECTION (mirrors reference trial banner structure without dark patterns or fake countdowns) -->
+  <section class="py-14 cta-band-gradient" aria-labelledby="test-usa-iptv-free-trial">
+    <div class="site-container grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-8 space-y-3">
+        <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-amber-300 text-xs font-extrabold uppercase tracking-wider">
+          No Credit Card Form · Instant WhatsApp Setup
+        </span>
+        <h2 id="test-usa-iptv-free-trial" class="text-2xl sm:text-3xl font-extrabold text-white">
+          How Can You Test Our USA IPTV Service Before Picking a Plan?
+        </h2>
+        <p class="text-blue-100 text-base sm:text-lg leading-relaxed">
+          Request a trial directly on WhatsApp to check peak-evening channel switching, sports frame rates, and TV Guide loading on your own television and internet provider. When the test ends, nothing auto-bills; choose a 1-month to 12-month plan only if the stream meets your expectations. For a complete testing checklist, read our guide on <a href="/blog/how-to-test-iptv-free-trial/" class="text-amber-300 font-semibold underline">how to test an IPTV free trial</a>.
+        </p>
+      </div>
+      <div class="lg:col-span-4 flex lg:justify-end">
+        <a
+          href={trialUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-whatsapp text-base px-8 py-4 shadow-xl w-full sm:w-auto text-center"
+        >
+          Request Free Trial on WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-STEP ONBOARDING FLOW (mirrors reference 3-step section) -->
+  <section class="py-16 bg-white" aria-labelledby="how-to-activate-iptv-in-three-steps">
+    <div class="site-container">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <h2 id="how-to-activate-iptv-in-three-steps" class="text-2xl sm:text-4xl font-extrabold text-gray-900 mb-3">
+          How Do You Get Started in Three Steps?
+        </h2>
+        <p class="text-gray-700 text-base sm:text-lg">
+          Most American households move from selecting a plan to watching live channels in under ten minutes without scheduling a technician visit or renting coax boxes.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="rounded-2xl border border-gray-200 p-6 bg-white shadow-sm">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-blue-600 text-white font-black text-base mb-4">
+            1
+          </span>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">
+            Pick Your Tier, Term &amp; Screen Count
+          </h3>
+          <p class="text-gray-700 text-sm sm:text-base leading-relaxed">
+            Choose Standard (+17K channels) or Premium (+33K channels with 4K) across 1, 3, 6, or 12 months for 1 to 5 simultaneous devices, then tap any button to open WhatsApp with your exact plan pre-filled.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-gray-200 p-6 bg-white shadow-sm">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-blue-600 text-white font-black text-base mb-4">
+            2
+          </span>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">
+            Receive Your M3U, Xtream or MAG Login
+          </h3>
+          <p class="text-gray-700 text-sm sm:text-base leading-relaxed">
+            Our WhatsApp support team activates your line immediately and sends your Xtream Codes API details (Server URL, Username, Password), M3U playlist link, or MAG portal address.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-gray-200 p-6 bg-white shadow-sm">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-blue-600 text-white font-black text-base mb-4">
+            3
+          </span>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">
+            Load Your Player App &amp; Watch Live
+          </h3>
+          <p class="text-gray-700 text-sm sm:text-base leading-relaxed">
+            Paste your credentials into TiviMate, IPTV Smarters, UHF, or your Smart TV player. Follow our <a href="/usa-iptv-player-setup-guide/" class="text-blue-700 font-semibold underline">step-by-step USA IPTV player setup guide</a> for platform-specific instructions.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COST & VALUE COMPARISON: CABLE vs vMVPD vs MY IPTV SUBS (mirrors reference Cable comparison with factual USD numbers) -->
+  <section class="py-16 section-surface" aria-labelledby="iptv-vs-us-cable-cost-comparison">
+    <div class="site-container">
+      <div class="max-w-3xl mx-auto text-center mb-10">
+        <h2 id="iptv-vs-us-cable-cost-comparison" class="text-2xl sm:text-4xl font-extrabold text-gray-900 mb-3">
+          How Does My IPTV Subs Compare to US Cable &amp; Live TV Bundles?
+        </h2>
+        <p class="text-gray-700 text-base sm:text-lg">
+          Traditional US cable bills layer regional sports fees, local broadcast surcharges, and per-room set-top box rentals on top of promotional rates, while mainstream live streaming bundles routinely cost over $850 per year before sports add-ons.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-md overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm sm:text-base">
+          <thead>
+            <tr class="bg-gray-900 text-white">
+              <th scope="col" class="py-4 px-5 font-extrabold">Comparison Factor</th>
+              <th scope="col" class="py-4 px-5 font-extrabold bg-blue-700">My IPTV Subs (Standard / Premium)</th>
+              <th scope="col" class="py-4 px-5 font-extrabold">Traditional US Cable TV</th>
+              <th scope="col" class="py-4 px-5 font-extrabold">Mainstream vMVPD Bundles</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200 text-gray-800">
+            <tr>
+              <th scope="row" class="py-3.5 px-5 font-bold text-gray-900">1-Screen Monthly Cost</th>
+              <td class="py-3.5 px-5 font-bold text-blue-900 bg-blue-50/40">$13.99/mo Standard · $16.99/mo Premium</td>
+              <td class="py-3.5 px-5">$130 to $200+/mo after surcharges</td>
+              <td class="py-3.5 px-5">$75 to $95+/mo base package</td>
+            </tr>
+            <tr>
+              <th scope="row" class="py-3.5 px-5 font-bold text-gray-900">1-Screen Annual Total</th>
+              <td class="py-3.5 px-5 font-bold text-blue-900 bg-blue-50/40">$64.99/yr ($5.42/mo) · $79.99/yr ($6.67/mo)</td>
+              <td class="py-3.5 px-5">$1,560 to $2,400+/yr (often 12–24 mo contract)</td>
+              <td class="py-3.5 px-5">$900 to $1,140+/yr</td>
+            </tr>
+            <tr>
+              <th scope="row" class="py-3.5 px-5 font-bold text-gray-900">Multi-Room Hardware Fees</th>
+              <td class="py-3.5 px-5 font-semibold text-gray-900 bg-blue-50/40">$0 box rental; scale 1 to 5 devices on your own TVs</td>
+              <td class="py-3.5 px-5">$10 to $15/mo per extra coax receiver</td>
+              <td class="py-3.5 px-5">$0 box rental; extra stream limits vary</td>
+            </tr>
+            <tr>
+              <th scope="row" class="py-3.5 px-5 font-bold text-gray-900">Live Channel &amp; VOD Catalog</th>
+              <td class="py-3.5 px-5 font-semibold text-gray-900 bg-blue-50/40">+17K to +33K channels &amp; +100K to +120K VODs</td>
+              <td class="py-3.5 px-5">125 to 250 domestic channels; paid international packs</td>
+              <td class="py-3.5 px-5">40 to 120 domestic channels; limited global feeds</td>
+            </tr>
+            <tr>
+              <th scope="row" class="py-3.5 px-5 font-bold text-gray-900">Format &amp; Travel Portability</th>
+              <td class="py-3.5 px-5 font-semibold text-gray-900 bg-blue-50/40">M3U &amp; MAG Format + Worldwide Access</td>
+              <td class="py-3.5 px-5">Tied to physical service address</td>
+              <td class="py-3.5 px-5">Home-network check-in restrictions apply</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUPPORTED DEVICES & RECOMMENDED PLAYERS SECTION (mirrors reference device compatibility section) -->
+  <section class="py-16 bg-white" aria-labelledby="supported-iptv-devices-and-players">
+    <div class="site-container">
+      <div class="max-w-3xl mx-auto text-center mb-12">
+        <h2 id="supported-iptv-devices-and-players" class="text-2xl sm:text-4xl font-extrabold text-gray-900 mb-3">
+          Which Streaming Devices &amp; Players Run My IPTV Subs Best?
+        </h2>
+        <p class="text-gray-700 text-base sm:text-lg">
+          Any screen capable of installing an Xtream Codes API, M3U playlist, or MAG portal client can stream your subscription. Here is how US households pair devices with reliable player software.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="p-5 rounded-2xl border border-gray-200 bg-gray-50/50">
+          <h3 class="text-lg font-bold text-gray-900 mb-1.5">Amazon Fire TV Stick &amp; Fire Cube</h3>
+          <p class="text-sm text-gray-700 leading-relaxed">
+            Pair Fire TV Stick 4K or 4K Max with TiviMate or IPTV Smarters for fast remote-control channel surfing and hardware H.265 decoding. Read our <a href="/blog/amazon-fire-tv-iptv-optimization/" class="text-blue-700 font-semibold underline">Amazon Fire TV optimization guide</a>.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl border border-gray-200 bg-gray-50/50">
+          <h3 class="text-lg font-bold text-gray-900 mb-1.5">Android TV, Google TV &amp; NVIDIA Shield</h3>
+          <p class="text-sm text-gray-700 leading-relaxed">
+            Install native Google Play Store IPTV players directly on Sony Bravia, TCL, Hisense, Chromecast with Google TV, Onn 4K Pro, and Shield TV without external sideloading cables.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl border border-gray-200 bg-gray-50/50">
+          <h3 class="text-lg font-bold text-gray-900 mb-1.5">Samsung Tizen &amp; LG webOS Smart TVs</h3>
+          <p class="text-sm text-gray-700 leading-relaxed">
+            Stream straight from your television using Smart Hub or LG Content Store apps (Smarters, IBO Player, SIPTV), or see our <a href="/blog/iptv-smarters-on-samsung-lg-smart-tv/" class="text-blue-700 font-semibold underline">Samsung &amp; LG Smart TV guide</a>.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl border border-gray-200 bg-gray-50/50">
+          <h3 class="text-lg font-bold text-gray-900 mb-1.5">Apple TV 4K, iPhone &amp; iPad</h3>
+          <p class="text-sm text-gray-700 leading-relaxed">
+            Use UHF, IPTVX, TiviMax, or Smarters Player Lite from the Apple App Store with iCloud playlist sync, Picture-in-Picture, and tvOS frame-rate matching.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl border border-gray-200 bg-gray-50/50">
+          <h3 class="text-lg font-bold text-gray-900 mb-1.5">Windows PCs &amp; Apple Silicon Macs</h3>
+          <p class="text-sm text-gray-700 leading-relaxed">
+            Watch live broadcasts in a desktop window or second monitor using Smarters desktop builds, VLC Media Player, or universal macOS apps.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl border border-gray-200 bg-gray-50/50">
+          <h3 class="text-lg font-bold text-gray-900 mb-1.5">MAG Boxes &amp; Formuler Set-Top Receivers</h3>
+          <p class="text-sm text-gray-700 leading-relaxed">
+            Register your `00:1A:79` Infomir MAG MAC address or connect Formuler MYTVOnline portals directly over wired Gigabit Ethernet for dedicated living-room playback.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-8 text-center">
+        <a href="/usa-iptv-player-setup-guide/" class="btn-outline-blue">
+          Open Complete Device &amp; Player Setup Guide →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6E: HOMEPAGE AI-CITATION SECTION -->
+  <AICitationSection />
+
+  <!-- HOMEPAGE FAQ ACCORDION (with matching FAQPage JSON-LD schema) -->
+  <FAQAccordion
+    faqs={homeFaqs}
+    heading="USA IPTV Subscription FAQs"
+    headingId="usa-iptv-subscription-faqs"
+    subheading="Direct answers on plan tiers, 1-to-5 simultaneous devices, broadband speeds, and WhatsApp activation. Visit our full FAQs page for additional technical details."
+  />
+
+  <!-- BOTTOM CONVERSION BAND -->
+  <section class="py-14 hero-gradient">
+    <div class="site-container text-center max-w-3xl space-y-5">
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-white">
+        Ready to Activate Your USA IPTV Subscription?
+      </h2>
+      <p class="text-blue-100 text-base sm:text-lg">
+        Select any Standard or Premium package for 1 to 5 screens, or message {SITE.brandName} on WhatsApp at {SITE.phoneDisplay} for a free trial or pre-setup check. Check our <a href="/iptv-usa-faqs/" class="text-amber-300 font-semibold underline">complete USA IPTV FAQs</a> or <a href="/contact-us/" class="text-amber-300 font-semibold underline">WhatsApp customer support page</a> anytime.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3.5 pt-1">
+        <a href="#pricing" class="btn-primary px-7 py-3.5">
+          Choose Your Plan Above
+        </a>
+        <a
+          href={contactUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-whatsapp px-7 py-3.5"
+        >
+          Message Us on WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

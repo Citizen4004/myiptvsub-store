@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE, getGeneralWhatsAppUrl } from '../data/site';
+
+// Title: 54 chars | Meta description: 155 chars
+const title = 'Customer Privacy Policy & Data Handling | My IPTV Subs';
+const description =
+  'Understand how My IPTV Subs handles customer contact details, WhatsApp support messages, US and California CCPA privacy rights, and account data retention.';
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Privacy Policy', path: '/privacy-policy/' },
+];
+
+const contactUrl = getGeneralWhatsAppUrl();
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/privacy-policy/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="hero-gradient py-14 sm:py-16">
+    <div class="site-container">
+      <Breadcrumbs items={breadcrumbs} dark={true} />
+      <div class="max-w-3xl space-y-4">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-white/15 text-amber-300 text-xs font-extrabold uppercase tracking-wider">
+          Data Protection &amp; US Privacy Rights
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-black text-white leading-tight">
+          {SITE.brandName} Privacy Policy
+        </h1>
+        <p class="text-blue-100 text-base sm:text-lg leading-relaxed">
+          This Privacy Policy explains what minimal information {SITE.brandName} collects when you browse {SITE.domain} or order a subscription over WhatsApp, how that data is used, and how United States residents can exercise data access or deletion rights.
+        </p>
+        <div class="pt-2">
+          <a
+            href={contactUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-whatsapp"
+          >
+            Submit a Privacy Inquiry via WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="site-container max-w-4xl prose-content">
+      <h2 id="minimal-data-architecture">
+        1. Why Our Static Website Collects Minimal Personal Data
+      </h2>
+      <p>
+        <strong>{SITE.brandName}</strong> (business name: {SITE.businessName}) engineered <strong>{SITE.url}</strong> as a static informational website with zero embedded lead-capture forms, zero account-registration databases on the web server, and zero credit-card input fields. You can read every page, compare tiers in our <a href="/#pricing">USA pricing table</a>, and study tutorials in our <a href="/blog/">IPTV technical blog</a> without creating a web login or submitting personal identifiers through HTML forms.
+      </p>
+
+      <h2 id="information-collected-during-support-and-orders">
+        2. Information Processed When You Contact Us on WhatsApp
+      </h2>
+      <p>
+        When you tap a link to message our official WhatsApp channel at <strong>{SITE.phoneDisplay}</strong> to request a free trial, activate a Standard or Premium plan, or ask for setup help, we process only the operational details necessary to provision and support your account:
+      </p>
+      <ul>
+        <li>
+          <strong>WhatsApp Contact Identifier:</strong> Your phone number and display name as transmitted natively within the end-to-end encrypted WhatsApp thread so we can deliver your credentials and reply to support questions.
+        </li>
+        <li>
+          <strong>Subscription &amp; Device Parameters:</strong> Your selected tier (Standard or Premium), duration (1, 3, 6, or 12 Months), simultaneous screen limit (1 to 5 devices), and, only if you use a MAC-activated receiver such as an Infomir MAG box, the hardware MAC address you send us to bind your portal.
+        </li>
+        <li>
+          <strong>Server Connection Logs:</strong> Like any IP streaming gateway, authentication servers check active concurrent stream counts and IP handshake timestamps to enforce your 1-to-5 device limit under our <a href="/terms-of-service/">Terms of Service</a> and block automated credential brute-forcing.
+        </li>
+      </ul>
+
+      <h2 id="how-we-use-and-never-sell-customer-data">
+        3. How Information Is Used &amp; Zero Data-Broker Sharing
+      </h2>
+      <p>
+        {SITE.brandName} uses subscriber details strictly to activate streaming lines, troubleshoot player errors, verify eligibility under our <a href="/refund-policy/">Refund Policy</a>, and notify you when requested renewals are completed. <strong>We do not sell, rent, or trade customer phone numbers, WhatsApp histories, or subscription records to third-party advertisers or data brokers.</strong>
+      </p>
+      <p>
+        Please note that external third-party platforms you interact with independently, including WhatsApp (Meta Platforms, Inc.) and optional media player applications downloaded from the Apple App Store, Google Play Store, Microsoft Store, or Amazon Appstore, operate under their own respective privacy policies.
+      </p>
+
+      <h2 id="cookies-and-local-browser-behavior">
+        4. Cookies, Self-Hosted Fonts &amp; Third-Party Trackers
+      </h2>
+      <p>
+        {SITE.domain} self-hosts its typography (`Inter` and `Poppins`) directly within static assets so browsing pages does not leak your IP address to external font CDNs. Interactive UI elements, such as the Standard/Premium pricing switcher and the blog keyword filter, run locally in your browser's memory without setting cross-site advertising cookies.
+      </p>
+
+      <h2 id="us-and-california-ccpa-privacy-rights">
+        5. United States &amp; California (CCPA/CPRA) Privacy Rights
+      </h2>
+      <p>
+        Residents of the United States, including California consumers under the California Consumer Privacy Act (CCPA/CPRA) and residents of Virginia, Colorado, Connecticut, and Texas, have the right to:
+      </p>
+      <ul>
+        <li>Request confirmation of what subscription metadata (if any) is associated with their WhatsApp phone number.</li>
+        <li>Request permanent deletion of expired trial or closed subscription records from our support logs.</li>
+        <li>Receive equal pricing and service without discrimination for exercising privacy rights (and because we never sell personal information, no separate "Do Not Sell My Personal Information" opt-out broker feed exists).</li>
+      </ul>
+      <p>
+        To exercise an access or deletion request, message our support desk directly via our <a href="/contact-us/">WhatsApp contact page</a> ({SITE.phoneDisplay}) from the phone number associated with your inquiry so we can verify ownership and complete your request promptly. Our corporate reference email record is <code>{SITE.email}</code>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

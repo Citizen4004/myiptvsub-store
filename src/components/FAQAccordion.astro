@@ -1,0 +1,52 @@
+---
+import type { FAQItem } from '../lib/schema';
+
+interface Props {
+  faqs: FAQItem[];
+  heading?: string;
+  headingId?: string;
+  subheading?: string;
+}
+
+const {
+  faqs,
+  heading = 'Frequently Asked Questions',
+  headingId = 'frequently-asked-questions',
+  subheading,
+} = Astro.props;
+---
+
+<section class="py-14 bg-white" aria-labelledby={headingId}>
+  <div class="site-container max-w-4xl">
+    <div class="text-center mb-9">
+      <h2 id={headingId} class="text-2xl sm:text-3xl font-extrabold text-gray-900">
+        {heading}
+      </h2>
+      {subheading && <p class="text-gray-700 mt-2 text-base sm:text-lg">{subheading}</p>}
+    </div>
+
+    <div class="space-y-3.5">
+      {
+        faqs.map((faq, idx) => (
+          <details
+            class="group rounded-2xl border border-gray-200 bg-gray-50/70 open:bg-white open:shadow-md transition-all"
+            open={idx === 0}
+          >
+            <summary class="cursor-pointer list-none px-6 py-4 flex items-center justify-between gap-4 font-bold text-gray-900 text-base sm:text-lg">
+              <span>{faq.question}</span>
+              <span
+                aria-hidden="true"
+                class="shrink-0 w-7 h-7 rounded-full bg-blue-100 text-blue-800 inline-flex items-center justify-center font-extrabold transition-transform group-open:rotate-45"
+              >
+                +
+              </span>
+            </summary>
+            <div class="px-6 pb-5 pt-1 text-gray-800 text-base leading-relaxed border-t border-gray-100">
+              {faq.answer}
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

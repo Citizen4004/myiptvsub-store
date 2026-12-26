@@ -1,0 +1,174 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE, getTrialWhatsAppUrl, getGeneralWhatsAppUrl } from '../data/site';
+
+// Title: 53 chars | Meta description: 156 chars
+const title = 'Contact My IPTV Subs | 24/7 WhatsApp Customer Support';
+const description =
+  'Reach My IPTV Subs customer support directly on WhatsApp at +1 (209) 755-9199 for instant plan activation, free trial requests, and player setup assistance.';
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Contact Us', path: '/contact-us/' },
+];
+
+const trialUrl = getTrialWhatsAppUrl();
+const contactUrl = getGeneralWhatsAppUrl();
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/contact-us/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="hero-gradient py-14 sm:py-18">
+    <div class="site-container">
+      <Breadcrumbs items={breadcrumbs} dark={true} />
+      <div class="max-w-3xl space-y-4">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-white/15 text-amber-300 text-xs font-extrabold uppercase tracking-wider">
+          Direct Live Messaging · {SITE.phoneDisplay}
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-black text-white leading-tight">
+          Contact {SITE.brandName} Customer Support on WhatsApp
+        </h1>
+        <p class="text-blue-100 text-base sm:text-lg leading-relaxed">
+          This page connects new visitors and active US subscribers directly with {SITE.brandName} customer support over WhatsApp for free trial requests, instant Standard and Premium plan activations, multi-device upgrades, and IPTV player troubleshooting.
+        </p>
+        <div class="pt-2 flex flex-wrap gap-3.5">
+          <a
+            href={contactUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-whatsapp"
+          >
+            Message Customer Support on WhatsApp
+          </a>
+          <a
+            href={trialUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-outline-light"
+          >
+            Request a Free Trial on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="site-container space-y-12">
+      <!-- Action Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="rounded-2xl border-2 border-emerald-700 bg-emerald-50/30 p-6 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded bg-emerald-800 text-white text-xs font-bold mb-3">
+              General &amp; Technical Support
+            </span>
+            <h2 class="text-xl font-extrabold text-gray-900 mb-2">
+              Questions &amp; Player Troubleshooting
+            </h2>
+            <p class="text-sm sm:text-base text-gray-800 leading-relaxed mb-4">
+              Ask about US channel availability, get help entering Xtream Codes or registering a MAG MAC address, or reset credentials on a replacement streaming stick.
+            </p>
+          </div>
+          <a
+            href={contactUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-whatsapp w-full text-center text-sm"
+          >
+            Chat on WhatsApp ({SITE.phoneDisplay})
+          </a>
+        </article>
+
+        <article class="rounded-2xl border border-gray-200 bg-gray-50/70 p-6 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded bg-blue-700 text-white text-xs font-bold mb-3">
+              Pre-Purchase Evaluation
+            </span>
+            <h2 class="text-xl font-extrabold text-gray-900 mb-2">
+              Request a Free Trial Line
+            </h2>
+            <p class="text-sm sm:text-base text-gray-800 leading-relaxed mb-4">
+              Test live US channels, evening sports stability, and TV Guide loading on your own television before purchasing. Zero payment card forms or auto-renewals.
+            </p>
+          </div>
+          <a
+            href={trialUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary w-full text-center text-sm"
+          >
+            Request Free Trial via WhatsApp
+          </a>
+        </article>
+
+        <article class="rounded-2xl border border-gray-200 bg-gray-50/70 p-6 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded bg-gray-900 text-white text-xs font-bold mb-3">
+              Instant Plan Activation
+            </span>
+            <h2 class="text-xl font-extrabold text-gray-900 mb-2">
+              Subscribe or Renew (1–5 Devices)
+            </h2>
+            <p class="text-sm sm:text-base text-gray-800 leading-relaxed mb-4">
+              Pick Standard or Premium across 1, 3, 6, or 12 months for 1 to 5 simultaneous devices on our pricing switcher to pre-fill your exact order message.
+            </p>
+          </div>
+          <a href="/#pricing" class="btn-outline-blue w-full text-center text-sm">
+            Select Plan in Pricing Table →
+          </a>
+        </article>
+      </div>
+
+      <!-- Detailed Support Guide (ensures >500 words of genuinely helpful, non-fluff support guidance) -->
+      <div class="max-w-4xl prose-content">
+        <h2 id="why-whatsapp-is-our-sole-contact-channel">
+          Why Does {SITE.brandName} Handle All Support Exclusively Over WhatsApp?
+        </h2>
+        <p>
+          Web contact forms and ticket queues frequently route confirmation messages into spam folders or split a single setup conversation across multiple agents. By running all customer communication exclusively through WhatsApp at <strong>{SITE.phoneDisplay}</strong>, your order confirmation, Xtream Codes API parameters, M3U link, and follow-up setup questions stay in one encrypted, copy-pasteable chat history on your phone.
+        </p>
+        <p>
+          For corporate and schema verification, our official reference email record is <code>{SITE.email}</code> on <strong>{SITE.domain}</strong>, while all live inquiries, trial dispatches, plan activations, and refund requests are processed directly via WhatsApp.
+        </p>
+
+        <h2 id="what-to-include-for-faster-iptv-support">
+          What Details Should You Include When Messaging Technical Support?
+        </h2>
+        <p>
+          If you are reaching out for setup help or playback diagnostics on an active subscription, including three quick details in your opening WhatsApp message lets our technicians resolve most issues on the very first reply:
+        </p>
+        <ol>
+          <li>
+            <strong>Your Streaming Device &amp; Operating System:</strong> Tell us whether you are watching on an Amazon Fire TV Stick 4K, NVIDIA Shield, Sony Bravia Google TV, Samsung Tizen Smart TV, LG webOS TV, Apple TV 4K, iPhone/iPad, Windows PC, Mac, or Infomir MAG box.
+          </li>
+          <li>
+            <strong>Your Player Application &amp; Login Method:</strong> Mention which player you installed (such as TiviMate, IPTV Smarters, UHF, IPTVX, IBO Player, SIPTV, or VLC) and whether you signed in with Xtream Codes API, an M3U URL, or a MAC portal address. If you have not installed an app yet, start with our <a href="/usa-iptv-player-setup-guide/">USA IPTV player setup guide</a>.
+          </li>
+          <li>
+            <strong>Exact Error Message or Symptom:</strong> If you see an authorization prompt (for example, <em>"Failed to Authorize"</em> in Smarters—covered in our <a href="/blog/iptv-smarters-failed-to-authorize/">IPTV Smarters authorization troubleshooting guide</a>), let us know whether the login works on your phone over mobile data with Wi-Fi turned off. That 30-second check immediately isolates home-router DNS blocks from credential typos.
+          </li>
+        </ol>
+
+        <h2 id="self-service-resources-before-messaging">
+          Quick Self-Service Links
+        </h2>
+        <ul>
+          <li>
+            Compare Standard (+17K channels) and Premium (+33K channels, 4K) lineups on our <a href="/usa-iptv-channels-list/">USA IPTV channels list</a>.
+          </li>
+          <li>
+            Check internet speed thresholds, 1-to-5 device rules, and travel portability in our <a href="/iptv-usa-faqs/">USA IPTV subscription FAQs</a>.
+          </li>
+          <li>
+            Review eligibility windows and cancellation terms in our <a href="/refund-policy/">Refund Policy</a> and <a href="/terms-of-service/">Terms of Service</a>.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

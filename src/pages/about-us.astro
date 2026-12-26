@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE, getTrialWhatsAppUrl, getGeneralWhatsAppUrl } from '../data/site';
+
+// Title: 55 chars | Meta description: 153 chars
+const title = 'About My IPTV Subs | US Live TV & VOD Streaming Service';
+const description =
+  'Learn how My IPTV Subs delivers live US and international television, electronic program guides, and on-demand streaming across 1 to 5 household screens.';
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'About Us', path: '/about-us/' },
+];
+
+const trialUrl = getTrialWhatsAppUrl();
+const contactUrl = getGeneralWhatsAppUrl();
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/about-us/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="hero-gradient py-14 sm:py-18">
+    <div class="site-container">
+      <Breadcrumbs items={breadcrumbs} dark={true} />
+      <div class="max-w-3xl space-y-4">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-white/15 text-amber-300 text-xs font-extrabold uppercase tracking-wider">
+          Organization Profile · {SITE.market}
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-black text-white leading-tight">
+          About {SITE.brandName} ({SITE.domain})
+        </h1>
+        <p class="text-blue-100 text-base sm:text-lg leading-relaxed">
+          This page summarizes who {SITE.brandName} is, how our Standard and Premium streaming infrastructure serves households across the {SITE.market}, and the verified contact and policy standards governing every subscription.
+        </p>
+        <div class="pt-2 flex flex-wrap gap-3.5">
+          <a href="/#pricing" class="btn-primary">
+            Explore USA Subscription Plans
+          </a>
+          <a
+            href={trialUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-whatsapp"
+          >
+            Request Free Trial on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="site-container grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-8 prose-content">
+        <h2 id="what-my-iptv-subs-provides">
+          What {SITE.brandName} Provides for American Viewers
+        </h2>
+        <p>
+          <strong>{SITE.brandName}</strong> operates <strong>{SITE.domain}</strong> as a dedicated IPTV streaming subscription provider tailored to viewers in the {SITE.market}. American households face an increasingly fragmented television bill: legacy cable packages routinely exceed $150 per month once broadcast surcharges and per-room receiver rentals are added, while stacking multiple standalone streaming apps leaves live local news, regional sports, and international networks split across separate logins.
+        </p>
+        <p>
+          Our service consolidates live television, sports categories, electronic program guides (EPG), and on-demand movies and series into two fixed, transparent USD tiers: <strong>Standard</strong> (+17K Worldwide Channels and +100K Movies and TV Shows in FHD &amp; HD) and <strong>Premium</strong> (+33K Worldwide Channels and +120K Movies and TV Shows in 4K, FHD &amp; HD). Every plan scales from 1 screen up to 5 simultaneous devices so an entire household can stream under one clear rate without proprietary hardware rentals.
+        </p>
+
+        <h2 id="technical-standards-and-open-player-support">
+          Open Format Compatibility &amp; Server Architecture
+        </h2>
+        <p>
+          Many streaming vendors force customers onto locked set-top boxes or custom-skinned apps that request unnecessary device permissions. {SITE.brandName} takes the opposite approach: every account issues standard <strong>M3U &amp; MAG Format</strong> credentials alongside <strong>Xtream Codes API</strong> logins and XMLTV <strong>TV Guide (EPG)</strong> feeds. That open compatibility lets subscribers run respected, vetted media players (including TiviMate, IPTV Smarters, UHF, IPTVX, VLC Media Player, and Infomir MAG portals) across hardware they already trust.
+        </p>
+        <p>
+          On the delivery side, both Standard and Premium subscriptions run on <strong>99% Uptime Servers</strong> paired with <strong>AntiFreeze Technology</strong>, <strong>Instant Activation!</strong>, <strong>Free update (TVs and VODs)</strong>, and <strong>Worldwide Access</strong>. Whether you are watching a 60fps weekend sports broadcast in the living room or checking news on an iPad while traveling, credentials remain portable and consistent. Browse our <a href="/usa-iptv-channels-list/">USA IPTV channels list</a> and <a href="/usa-iptv-player-setup-guide/">USA IPTV player setup guide</a> to inspect how streams and apps pair together.
+        </p>
+
+        <h2 id="how-we-publish-guides-and-handle-support">
+          Editorial Accountability &amp; Direct WhatsApp Support
+        </h2>
+        <p>
+          Every setup tutorial and technical article in the <a href="/blog/">{SITE.brandName} blog</a> is researched, verified against official protocol and manufacturer documentation, and published directly by <strong>{SITE.brandName}</strong> as an Organization, never hidden behind invented pen names or fabricated customer testimonials.
+        </p>
+        <p>
+          For orders, free trial requests, MAC portal binding, and live technical troubleshooting, we operate exclusively over WhatsApp at <strong>{SITE.phoneDisplay}</strong>. Handling onboarding in a single direct chat thread eliminates web-form spam, prevents unwanted auto-renewal billing surprises, and gives subscribers a direct line whenever they switch televisions or add extra room connections.
+        </p>
+      </div>
+
+      <!-- Brand Fact Card matching Footer, Homepage 6E, and Organization Schema identically -->
+      <aside class="lg:col-span-4">
+        <div class="rounded-2xl border border-gray-200 bg-gray-50 p-6 shadow-sm sticky top-28 space-y-4">
+          <h2 class="text-xl font-extrabold text-gray-900">
+            Organization Fact Sheet
+          </h2>
+          <p class="text-sm text-gray-700">
+            Official entity details matching our sitewide schema and footer disclosures:
+          </p>
+          <dl class="space-y-3 text-sm border-t border-gray-200 pt-4">
+            <div>
+              <dt class="font-bold text-gray-600 uppercase text-xs">Brand / Publisher</dt>
+              <dd class="font-semibold text-gray-900 mt-0.5">{SITE.brandName} (Organization)</dd>
+            </div>
+            <div>
+              <dt class="font-bold text-gray-600 uppercase text-xs">Business Name</dt>
+              <dd class="font-semibold text-gray-900 mt-0.5">{SITE.businessName}</dd>
+            </div>
+            <div>
+              <dt class="font-bold text-gray-600 uppercase text-xs">Official Website</dt>
+              <dd class="font-semibold text-gray-900 mt-0.5">{SITE.url}</dd>
+            </div>
+            <div>
+              <dt class="font-bold text-gray-600 uppercase text-xs">Target Market</dt>
+              <dd class="font-semibold text-gray-900 mt-0.5">{SITE.market} (USD)</dd>
+            </div>
+            <div>
+              <dt class="font-bold text-gray-600 uppercase text-xs">Industry / Niche</dt>
+              <dd class="font-semibold text-gray-900 mt-0.5">{SITE.niche}</dd>
+            </div>
+            <div>
+              <dt class="font-bold text-gray-600 uppercase text-xs">WhatsApp Support &amp; Orders</dt>
+              <dd class="font-semibold text-gray-900 mt-0.5">{SITE.phoneDisplay}</dd>
+            </div>
+            <div>
+              <dt class="font-bold text-gray-600 uppercase text-xs">Reference Email</dt>
+              <dd class="font-semibold text-gray-900 mt-0.5">{SITE.email}</dd>
+            </div>
+          </dl>
+          <div class="pt-2">
+            <a
+              href={contactUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-whatsapp w-full text-center text-sm"
+            >
+              Chat with {SITE.brandName} on WhatsApp
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

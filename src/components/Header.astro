@@ -1,0 +1,117 @@
+---
+import { SITE, NAV_LINKS, getTrialWhatsAppUrl } from '../data/site';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+const trialUrl = getTrialWhatsAppUrl();
+---
+
+<header class="sticky top-0 z-40 bg-white border-b border-gray-200 shadow-sm">
+  <div class="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between min-h-[84px] gap-3">
+    <a
+      href="/"
+      class="flex items-center gap-2 shrink-0 py-2"
+      aria-label={`${SITE.brandName} Home`}
+    >
+      <img
+        src={SITE.logoPath}
+        alt={`${SITE.brandName} USA IPTV Subscription Logo`}
+        width="176"
+        height="45"
+        decoding="async"
+        class="h-10 sm:h-11 w-auto object-contain"
+      />
+    </a>
+
+    <nav aria-label="Primary navigation" class="hidden xl:flex items-center gap-0.5">
+      {
+        NAV_LINKS.map((item) => {
+          const isActive =
+            item.href !== '/#pricing' &&
+            (currentPath === item.href ||
+              (item.href === '/blog/' && currentPath.startsWith('/blog/')));
+          return (
+            <a
+              href={item.href}
+              aria-current={isActive ? 'page' : undefined}
+              class={`whitespace-nowrap px-2.5 py-2 rounded-lg text-[15px] font-semibold transition-colors ${
+                isActive
+                  ? 'text-blue-700 bg-blue-50'
+                  : 'text-gray-900 hover:text-blue-700 hover:bg-gray-50'
+              }`}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <div class="hidden xl:flex items-center gap-2 shrink-0">
+      <a
+        href={trialUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-primary whitespace-nowrap text-sm px-5 py-2.5"
+      >
+        Free Trial on WhatsApp
+      </a>
+    </div>
+
+    <details class="xl:hidden relative group">
+      <summary
+        class="list-none cursor-pointer inline-flex items-center justify-center p-2.5 rounded-xl border border-gray-300 text-gray-900 hover:bg-gray-100 font-semibold text-sm"
+        aria-label="Toggle navigation menu"
+      >
+        <svg
+          class="w-6 h-6"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <span class="ml-1.5">Menu</span>
+      </summary>
+      <nav
+        aria-label="Mobile navigation"
+        class="absolute right-0 mt-2 w-72 rounded-2xl bg-white border border-gray-200 shadow-xl p-3 flex flex-col gap-1 z-50"
+      >
+        {
+          NAV_LINKS.map((item) => {
+            const isActive =
+              item.href !== '/#pricing' &&
+              (currentPath === item.href ||
+                (item.href === '/blog/' && currentPath.startsWith('/blog/')));
+            return (
+              <a
+                href={item.href}
+                aria-current={isActive ? 'page' : undefined}
+                class={`px-3.5 py-2.5 rounded-xl text-base font-semibold ${
+                  isActive
+                    ? 'bg-blue-50 text-blue-700'
+                    : 'text-gray-900 hover:bg-gray-50 hover:text-blue-700'
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })
+        }
+        <a
+          href={trialUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary mt-2 w-full text-center"
+        >
+          Free Trial on WhatsApp
+        </a>
+      </nav>
+    </details>
+  </div>
+</header>

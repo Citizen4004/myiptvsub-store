@@ -1,0 +1,274 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import FAQAccordion from '../components/FAQAccordion.astro';
+import { getTrialWhatsAppUrl, getGeneralWhatsAppUrl } from '../data/site';
+import { buildFAQSchema, type FAQItem } from '../lib/schema';
+
+// Title: 55 chars | Meta description: 152 chars
+const title = 'USA IPTV Channels List: Live TV & 4K VOD | My IPTV Subs';
+const description =
+  'Browse the USA IPTV channels list on My IPTV Subs: +17K Standard and +33K Premium live channels, US local networks, sports, and +120K 4K/FHD VOD titles.';
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'USA IPTV Channels List', path: '/usa-iptv-channels-list/' },
+];
+
+const trialUrl = getTrialWhatsAppUrl();
+const contactUrl = getGeneralWhatsAppUrl();
+
+const channelFaqs: FAQItem[] = [
+  {
+    question: 'How many live channels and VOD titles come with Standard vs Premium?',
+    answer:
+      'The Standard plan includes +17K Worldwide Channels and +100K Movies and TV Shows in FHD & HD quality. The Premium plan expands the lineup to +33K Worldwide Channels and +120K Movies and TV Shows with 4K, FHD & HD feeds. Both plans include Free update (TVs and VODs) and TV Guide (EPG) schedules.',
+  },
+  {
+    question: 'Are US local broadcast networks and regional time zones organized separately?',
+    answer:
+      'Yes. American channel groups are sorted into clear folders for major US broadcast networks (East and West Coast feeds), national entertainment and news cable networks, dedicated US sports packages, family and kids programming, and 24/7 movie categories so you do not have to scroll through ungrouped international lists.',
+  },
+  {
+    question: 'Can I hide international channel groups I do not watch inside my IPTV app?',
+    answer:
+      'Yes. Modern players such as TiviMate, IPTV Smarters, UHF, and IPTVX allow you to toggle off unused country prefixes or category folders right after importing your Xtream Codes login. Hiding unused groups keeps your TV Guide snappy and prevents accidental clicks.',
+  },
+  {
+    question: 'How can I verify whether a specific regional sports or international channel is included?',
+    answer:
+      'Because live lineups receive ongoing Free update (TVs and VODs) additions, the fastest way to confirm a specific local station or international network is to message My IPTV Subs on WhatsApp or request a free trial to inspect the live folder structure directly on your television.',
+  },
+];
+
+const extraSchemas = [buildFAQSchema('/usa-iptv-channels-list/', channelFaqs)];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/usa-iptv-channels-list/"
+  breadcrumbs={breadcrumbs}
+  extraSchemas={extraSchemas}
+>
+  <!-- ABOVE-THE-FOLD HERO WITH PRIMARY CTA -->
+  <section class="hero-gradient py-14 sm:py-18">
+    <div class="site-container">
+      <Breadcrumbs items={breadcrumbs} dark={true} />
+      <div class="max-w-3xl space-y-4">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-white/15 text-amber-300 text-xs font-extrabold uppercase tracking-wider">
+          US &amp; International Catalog Breakdown
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-black text-white leading-tight">
+          USA IPTV Channels List: Live American Broadcasts, Sports &amp; VOD Catalog
+        </h1>
+        <!-- Section 6: 1-2 sentence takeaway -->
+        <p class="text-blue-100 text-base sm:text-lg leading-relaxed">
+          This page breaks down the live television categories, US regional feeds, sports groups, international networks, and on-demand movie libraries available across our Standard (+17K channels) and Premium (+33K channels) subscriptions. It is built for US viewers checking channel organization and resolution tiers before starting a trial or plan.
+        </p>
+        <div class="pt-2 flex flex-wrap gap-3.5">
+          <a
+            href={trialUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-whatsapp"
+          >
+            Test Full Channel Lineup via Free Trial
+          </a>
+          <a href="/#pricing" class="btn-outline-light">
+            Compare Standard vs Premium Pricing
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIER CATALOG COMPARISON TABLE -->
+  <section class="py-14 bg-white" aria-labelledby="standard-vs-premium-channel-counts">
+    <div class="site-container">
+      <h2 id="standard-vs-premium-channel-counts" class="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-3">
+        What Changes Between the Standard and Premium Channel Lineups?
+      </h2>
+      <p class="text-gray-700 text-base sm:text-lg max-w-3xl mb-8">
+        Both subscription tiers run on our 99% Uptime Servers with AntiFreeze Technology, M3U &amp; MAG Format credentials, and an integrated TV Guide (EPG). Your tier selection determines total channel breadth, VOD depth, and maximum stream resolution.
+      </p>
+
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm sm:text-base">
+          <thead>
+            <tr class="bg-gray-900 text-white">
+              <th scope="col" class="py-4 px-5 font-extrabold">Catalog Specification</th>
+              <th scope="col" class="py-4 px-5 font-extrabold">Standard Plan (from $13.99/mo)</th>
+              <th scope="col" class="py-4 px-5 font-extrabold bg-blue-700">Premium Plan (from $16.99/mo)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200 text-gray-800">
+            <tr>
+              <th scope="row" class="py-3.5 px-5 font-bold text-gray-900">Live Worldwide Channels</th>
+              <td class="py-3.5 px-5 font-semibold">+17K Worldwide Channels</td>
+              <td class="py-3.5 px-5 font-bold text-blue-900 bg-blue-50/40">+33K Worldwide Channels</td>
+            </tr>
+            <tr>
+              <th scope="row" class="py-3.5 px-5 font-bold text-gray-900">On-Demand Movies &amp; TV Series</th>
+              <td class="py-3.5 px-5 font-semibold">+100K Movies and TV Shows</td>
+              <td class="py-3.5 px-5 font-bold text-blue-900 bg-blue-50/40">+120K Movies and TV Shows</td>
+            </tr>
+            <tr>
+              <th scope="row" class="py-3.5 px-5 font-bold text-gray-900">Video Resolution Streams</th>
+              <td class="py-3.5 px-5">FHD (1080p) &amp; HD (720p) Channels</td>
+              <td class="py-3.5 px-5 font-bold text-blue-900 bg-blue-50/40">4K UHD, FHD (1080p) &amp; HD (720p) Channels</td>
+            </tr>
+            <tr>
+              <th scope="row" class="py-3.5 px-5 font-bold text-gray-900">Catalog Refresh Cycle</th>
+              <td class="py-3.5 px-5">Free update (TVs and VODs)</td>
+              <td class="py-3.5 px-5 bg-blue-50/40">Free update (TVs and VODs)</td>
+            </tr>
+            <tr>
+              <th scope="row" class="py-3.5 px-5 font-bold text-gray-900">Program Schedule Data</th>
+              <td class="py-3.5 px-5">TV Guide (EPG) via Xtream API &amp; XMLTV</td>
+              <td class="py-3.5 px-5 bg-blue-50/40">TV Guide (EPG) via Xtream API &amp; XMLTV</td>
+            </tr>
+            <tr>
+              <th scope="row" class="py-3.5 px-5 font-bold text-gray-900">Simultaneous Household Screens</th>
+              <td class="py-3.5 px-5">1 to 5 Devices ($13.99–$184.99)</td>
+              <td class="py-3.5 px-5 bg-blue-50/40">1 to 5 Devices ($16.99–$224.99)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- US & GLOBAL CATEGORY DIRECTORY -->
+  <section class="py-16 section-surface" aria-labelledby="us-channel-categories-directory">
+    <div class="site-container">
+      <div class="max-w-3xl mb-10">
+        <h2 id="us-channel-categories-directory" class="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-3">
+          How Are USA and International Channel Folders Organized?
+        </h2>
+        <p class="text-gray-700 text-base sm:text-lg">
+          Rather than dumping tens of thousands of unsorted streams into one flat list, Xtream Codes API logins organize channels into regional and genre groups so family members can jump straight to American networks or bookmark favorites.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
+          <h3 id="us-broadcast-and-local-affiliates" class="text-xl font-bold text-gray-900 mb-2">
+            1. United States Broadcast &amp; Regional Feeds
+          </h3>
+          <p class="text-gray-700 text-sm sm:text-base leading-relaxed mb-3">
+            Covers major American over-the-air network groups across Eastern, Central, Mountain, and Pacific time zones alongside national news bureaus, weather desks, financial networks, and public-interest broadcasts. Having both East and West Coast feeds lets households watch prime-time lineups on their preferred schedule.
+          </p>
+          <p class="text-xs font-semibold text-blue-800 bg-blue-50 px-3 py-1.5 rounded-lg inline-block">
+            Includes XMLTV EPG schedule alignment for US time zones
+          </p>
+        </article>
+
+        <article class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
+          <h3 id="us-sports-and-live-events" class="text-xl font-bold text-gray-900 mb-2">
+            2. Live US &amp; International Sports Packages
+          </h3>
+          <p class="text-gray-700 text-sm sm:text-base leading-relaxed mb-3">
+            Dedicated sports categories group pro and college football, basketball, baseball, hockey, motorsports, golf, tennis, cricket, European soccer leagues, and weekend combat/PPV event feeds. For smooth puck and ball tracking, see our technical guide on <a href="/blog/60fps-live-sports-iptv-latency-guide/" class="text-blue-700 font-semibold underline">60fps live sports IPTV frame rates and latency</a>.
+          </p>
+          <p class="text-xs font-semibold text-emerald-800 bg-emerald-50 px-3 py-1.5 rounded-lg inline-block">
+            Multiple backup HD/FHD/4K source streams on high-demand matchdays
+          </p>
+        </article>
+
+        <article class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
+          <h3 id="us-entertainment-movies-kids" class="text-xl font-bold text-gray-900 mb-2">
+            3. Entertainment, Cinema, Documentary &amp; Kids TV
+          </h3>
+          <p class="text-gray-700 text-sm sm:text-base leading-relaxed mb-3">
+            Includes general drama and comedy cable staples, 24/7 cinema channels, nature and science documentary networks, home and food lifestyle programming, and dedicated children and animation folders—paired with parental PIN lock support inside apps like TiviMate and IPTV Smarters.
+          </p>
+          <p class="text-xs font-semibold text-purple-800 bg-purple-50 px-3 py-1.5 rounded-lg inline-block">
+            Compatible with player-level parental PIN controls
+          </p>
+        </article>
+
+        <article class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
+          <h3 id="worldwide-multilingual-bouquets" class="text-xl font-bold text-gray-900 mb-2">
+            4. Worldwide &amp; Multilingual Bouquets
+          </h3>
+          <p class="text-gray-700 text-sm sm:text-base leading-relaxed mb-3">
+            Bilingual and expatriate households in the United States also receive organized country folders spanning Latin America and Spanish-language networks, UK and European broadcasters, Canadian English/French channels, Middle Eastern feeds, and South Asian programming (see our <a href="/blog/watching-indian-channels-on-us-iptv/" class="text-blue-700 font-semibold underline">50Hz/60Hz guide for watching Indian channels on US TVs</a>).
+          </p>
+          <p class="text-xs font-semibold text-amber-900 bg-amber-50 px-3 py-1.5 rounded-lg inline-block">
+            Unused country groups can be hidden in 30 seconds at setup
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOD & RESOLUTION TECHNICAL NOTES -->
+  <section class="py-16 bg-white" aria-labelledby="on-demand-vod-and-4k-bitrate-notes">
+    <div class="site-container max-w-4xl prose-content">
+      <h2 id="on-demand-vod-and-4k-bitrate-notes">
+        How Does the On-Demand Movie &amp; Series Library Work?
+      </h2>
+      <p>
+        When you connect your subscription through Xtream Codes API on <a href="/usa-iptv-player-setup-guide/">supported IPTV player apps</a>, your player separates content automatically into three top-level tabs: <strong>Live TV</strong>, <strong>Movies</strong>, and <strong>Series</strong>. Unlike raw M3U text lists that mix VOD files with live television channels, API login pulls cover art, release years, plot summaries, multi-language audio tracks, and subtitle streams dynamically on demand.
+      </p>
+      <p>
+        Standard subscribers receive access to <strong>+100K Movies and TV Shows</strong> encoded in 1080p FHD and 720p HD, while Premium subscribers gain <strong>+120K Movies and TV Shows</strong> including 4K UHD HEVC titles. Because updates run server-side through our Free update (TVs and VODs) pipeline, new theatrical releases and weekly episodic series populate automatically whenever your player refreshes its catalog.
+      </p>
+
+      <h3 id="preparing-your-tv-for-4k-and-fhd-channels">
+        Preparing Your Home Network for 4K, FHD &amp; HD Channels
+      </h3>
+      <p>
+        Many channels appear in multiple bitrate variants (such as 4K HEVC, 1080p FHD, and 720p HD) inside the same folder. Choosing the right feed for each screen keeps every television in a multi-device household smooth:
+      </p>
+      <ul>
+        <li>
+          <strong>4K UHD Feeds (Premium Tier):</strong> Require an H.265/HEVC hardware-capable device (Fire TV Stick 4K Max, Apple TV 4K, NVIDIA Shield, or modern 4K Smart TV), an HDCP 2.2 HDMI port, and 25 to 35 Mbps of steady internet throughput per active 4K stream. Read our <a href="/blog/4k-iptv-hevc-bitrate-requirements/">4K IPTV HEVC bitrate guide</a> for full network math.
+        </li>
+        <li>
+          <strong>1080p FHD Feeds (Standard &amp; Premium):</strong> Ideal for primary 55-inch to 75-inch living-room televisions over 5 GHz Wi-Fi or Ethernet, requiring roughly 12 to 15 Mbps per active screen.
+        </li>
+        <li>
+          <strong>720p HD Feeds (Standard &amp; Premium):</strong> Useful on bedroom TVs, tablets, iPhones over cellular data, or hotel Wi-Fi when traveling with Worldwide Access, drawing roughly 6 to 8 Mbps.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <FAQAccordion
+    faqs={channelFaqs}
+    heading="USA IPTV Channel Lineup FAQs"
+    headingId="usa-channel-lineup-faqs"
+  />
+
+  <!-- CTA BAND -->
+  <section class="py-14 cta-band-gradient">
+    <div class="site-container text-center max-w-3xl space-y-4">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+        Check Specific Channels on Your Own TV Before Subscribing
+      </h2>
+      <p class="text-blue-100 text-base sm:text-lg">
+        Message our WhatsApp desk to ask about a regional network or start a free trial, or go straight to our <a href="/#pricing" class="text-amber-300 font-semibold underline">1-to-5 device Standard and Premium pricing table</a>.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3.5 pt-2">
+        <a
+          href={trialUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-whatsapp"
+        >
+          Request Free Trial on WhatsApp
+        </a>
+        <a
+          href={contactUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-outline-light"
+        >
+          Ask About a Channel on WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

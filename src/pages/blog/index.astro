@@ -1,0 +1,231 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { BLOG_CATEGORIES } from '../../data/blogCategories';
+import { ALL_BLOG_POSTS } from '../../data/blogPosts';
+import { SITE, getTrialWhatsAppUrl } from '../../data/site';
+
+// Title: 56 chars | Meta description: 153 chars
+const title = 'IPTV Streaming Guides, App Tips & Reviews | My IPTV Subs';
+const description =
+  'Explore technical IPTV guides, Smarters troubleshooting, 4K bitrate benchmarks, hardware reviews, and trial testing checklists published by My IPTV Subs.';
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Blog & Streaming Guides', path: '/blog/' },
+];
+
+const trialUrl = getTrialWhatsAppUrl();
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/blog/"
+  breadcrumbs={breadcrumbs}
+>
+  <!-- ABOVE-THE-FOLD HERO WITH PRIMARY CTA -->
+  <section class="hero-gradient py-14 sm:py-18">
+    <div class="site-container">
+      <Breadcrumbs items={breadcrumbs} dark={true} />
+      <div class="max-w-3xl space-y-4">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-white/15 text-amber-300 text-xs font-extrabold uppercase tracking-wider">
+          {SITE.brandName} Editorial Library · {ALL_BLOG_POSTS.length} Technical Guides
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-black text-white leading-tight">
+          USA IPTV Technical Guides, Player Troubleshooting &amp; Buyer Checklists
+        </h1>
+        <p class="text-blue-100 text-base sm:text-lg leading-relaxed">
+          This hub organizes our researched tutorials on IPTV player errors, Smart TV and streaming stick configuration, 4K HEVC bandwidth planning, and trial evaluation for American cord-cutters. Browse by topic cluster below or filter articles instantly by keyword.
+        </p>
+        <div class="pt-2 flex flex-wrap gap-3.5">
+          <a
+            href={trialUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-whatsapp"
+          >
+            Request Free Trial on WhatsApp
+          </a>
+          <a href="/#pricing" class="btn-outline-light">
+            Compare Standard &amp; Premium Plans
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORY HUBS & SEARCH FILTER (Zero <form> tags — uses role="search") -->
+  <section class="py-12 section-surface border-b border-gray-200" aria-labelledby="browse-by-topic-cluster">
+    <div class="site-container space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h2 id="browse-by-topic-cluster" class="text-2xl sm:text-3xl font-extrabold text-gray-900">
+            Browse Guides by Category Hub
+          </h2>
+          <p class="text-gray-700 text-sm sm:text-base mt-1">
+            Every article belongs to one of four topic hubs and cites official RFCs, developer specifications, or US statutes.
+          </p>
+        </div>
+
+        <div role="search" class="w-full md:w-80">
+          <label for="blog-search-input" class="block text-xs font-bold uppercase text-gray-700 mb-1">
+            Filter Guides by Keyword
+          </label>
+          <input
+            id="blog-search-input"
+            type="search"
+            placeholder="e.g. Smarters, Roku, 4K, EPG, trial..."
+            class="w-full px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-gray-900 text-sm font-medium shadow-sm"
+          />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {
+          BLOG_CATEGORIES.map((cat) => {
+            const count = ALL_BLOG_POSTS.filter((p) => p.categorySlug === cat.slug).length;
+            return (
+              <a
+                href={`/blog/category/${cat.slug}/`}
+                class="block rounded-2xl bg-white border border-gray-200 p-5 hover:border-blue-600 hover:shadow-md transition-all"
+              >
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 text-xs font-bold mb-2">
+                  {count} Guides
+                </span>
+                <h3 class="text-lg font-extrabold text-gray-900 mb-1.5">
+                  {cat.name} →
+                </h3>
+                <p class="text-xs sm:text-sm text-gray-700 leading-relaxed">
+                  {cat.takeaway}
+                </p>
+              </a>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ALL PUBLISHED POSTS GRID -->
+  <section class="py-14 bg-white" aria-labelledby="all-published-iptv-guides">
+    <div class="site-container">
+      <h2 id="all-published-iptv-guides" class="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-6">
+        Latest Published Guides
+      </h2>
+
+      <p id="blog-search-status" class="text-sm font-semibold text-blue-800 mb-4 hidden"></p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="blog-posts-grid">
+        {
+          ALL_BLOG_POSTS.map((post) => {
+            const cat = BLOG_CATEGORIES.find((c) => c.slug === post.categorySlug);
+            const searchBlob = `${post.h1} ${post.primaryKeyword} ${post.takeaway} ${cat?.name ?? ''}`.toLowerCase();
+            return (
+              <article
+                data-blog-card
+                data-search={searchBlob}
+                class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
+              >
+                <div>
+                  <div class="flex items-center justify-between gap-2 text-xs mb-3">
+                    <a
+                      href={`/blog/category/${post.categorySlug}/`}
+                      class="px-2.5 py-1 rounded-full bg-blue-50 text-blue-800 font-bold hover:bg-blue-100"
+                    >
+                      {cat?.shortLabel ?? 'Guide'}
+                    </a>
+                    <span class="text-gray-600 font-medium">
+                      {post.readingMinutes} min read
+                    </span>
+                  </div>
+
+                  <h3 class="text-lg sm:text-xl font-extrabold text-gray-900 leading-snug mb-2.5">
+                    <a
+                      href={`/blog/${post.slug}/`}
+                      class="hover:text-blue-700 transition-colors"
+                    >
+                      {post.h1}
+                    </a>
+                  </h3>
+
+                  <p class="text-sm text-gray-700 leading-relaxed mb-4">
+                    {post.takeaway}
+                  </p>
+                </div>
+
+                <div class="pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-semibold">
+                  <span class="text-gray-600">By {SITE.brandName}</span>
+                  <a
+                    href={`/blog/${post.slug}/`}
+                    class="text-blue-700 hover:text-blue-900 underline-offset-4 hover:underline"
+                  >
+                    Read Guide →
+                  </a>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- EDITORIAL METHODOLOGY & CORE LINKS (ensures 500+ substantive words on /blog/ hub) -->
+  <section class="py-14 section-surface border-t border-gray-200">
+    <div class="site-container max-w-4xl prose-content">
+      <h2 id="how-my-iptv-subs-researches-guides">
+        How {SITE.brandName} Researches &amp; Updates Streaming Documentation
+      </h2>
+      <p>
+        Most IPTV tutorials online copy the same vague bullet points without testing how modern streaming protocols actually behave on American residential networks. Every guide published by <strong>{SITE.brandName}</strong> is written by our technical team as an Organization and cross-referenced against primary engineering and regulatory sources—including IETF RFC 8216 for HTTP Live Streaming (HLS), ITU-T H.265/HEVC compression standards, official manufacturer specifications from Apple, Google, Amazon, Samsung, LG, and Roku, and federal US copyright and consumer-protection rules.
+      </p>
+      <p>
+        Whether you are diagnosing an HTTP 401 authentication failure in IPTV Smarters, calculating sustained megabit headroom for three 4K televisions running at the same time, or setting up Threadfin so Plex DVR recognizes an M3U tuner, our articles give exact parameter formats and reproducible steps rather than filler.
+      </p>
+      <p>
+        If you are ready to move from research to setting up your own household screens, start with our <a href="/usa-iptv-player-setup-guide/">complete USA IPTV player setup guide</a>, inspect live categories on our <a href="/usa-iptv-channels-list/">USA IPTV channels list</a>, or review 1-to-5 screen packages in our <a href="/#pricing">Standard and Premium USD pricing table</a>.
+      </p>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const input = document.getElementById('blog-search-input');
+      const status = document.getElementById('blog-search-status');
+      const cards = document.querySelectorAll('[data-blog-card]');
+      if (!input || !cards.length) return;
+
+      function applyFilter(rawQuery) {
+        const q = (rawQuery || '').trim().toLowerCase();
+        let shown = 0;
+        cards.forEach((card) => {
+          const hay = card.getAttribute('data-search') || '';
+          const match = !q || hay.includes(q);
+          card.style.display = match ? '' : 'none';
+          if (match) shown++;
+        });
+        if (status) {
+          if (q) {
+            status.textContent =
+              'Showing ' + shown + ' guide' + (shown === 1 ? '' : 's') + ' matching "' + rawQuery.trim() + '"';
+            status.classList.remove('hidden');
+          } else {
+            status.classList.add('hidden');
+          }
+        }
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const initialQ = params.get('q');
+      if (initialQ) {
+        input.value = initialQ;
+        applyFilter(initialQ);
+      }
+
+      input.addEventListener('input', function (e) {
+        applyFilter(e.target.value);
+      });
+    })();
+  </script>
+</BaseLayout>
