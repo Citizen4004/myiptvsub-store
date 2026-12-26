@@ -140,7 +140,7 @@ Audited via headless Chrome Lighthouse (`npx lighthouse`, mobile throttling, cat
 - [x] **Queue complete; mirrored posts listed, not published (0B, 0C):** Done. `BLOG-QUEUE.md` ranks the deduplicated 9-CSV pool by volume descending (20 Week 1 launch posts + 13 Week 3–4 queued backlog posts) and lists the reference site's single WP post (`what-is-iptv-usa` -> re-angled to `what are iptv services`) in Part 2 for Week 2 along with documented drops/merges for off-market Dutch/Canadian/Quebec and doorway pages.
 - [x] **Gap notes (0D):** Done. Recorded live SERP leaders, reference flaws, and page-level differentiation in Section 2 above, incorporating `Keyword Gap "Missing".png`.
 - [x] **Text overlap limits met:** Done. Every core and legal page tested at **0.40% to 3.83%** 3-gram containment (and **0.19% to 1.54%** 4-gram containment) against its matching reference page—well under the 30% ceiling.
-- [x] **Technical rules, including curl checks (1):** Done. `<html lang="en-US">`, self-canonicals on all 35 pages, `trailingSlash: "always"`, all content in static server HTML (both Standard & Premium pricing matrices pre-rendered in DOM), `robots.txt` allowing all 6 AI crawlers, `sitemap.xml`, `llms.txt`, `404.html`, and `curl` 200/404 checks verified. *(Live DNS/TLS HTTPS binding on `myiptvsub.store`, Google Search Console property verification, and Analytics hookup: **after go-live**.)*
+- [x] **Technical rules, including curl checks (1):** Done. `<html lang="en-US">`, self-canonicals on all 35 pages, `trailingSlash: "always"`, all content in static server HTML (both Standard & Premium pricing matrices pre-rendered in DOM), `robots.txt` allowing all 6 AI crawlers, `sitemap.xml`, `llms.txt`, `404.html`, and `curl` 200/404 checks verified. *(Live DNS/TLS HTTPS binding on `https://myiptvsub.store/`, Google Search Console verification + sitemap submission, and GA4 `G-G4XXR8J6P1` live firing: **COMPLETED & VERIFIED LIVE** — see Section 7 below.)*
 - [x] **Links, structure, no keyword overlap (2):** Done. Breadcrumbs on every page except `/`; 4 category hubs grouping all 20 posts with zero orphan pages; 2+ descriptive internal links on every core page; every post links to a relevant core page; zero duplicate target keywords across core, mirrored, and new posts.
 - [x] **Titles, descriptions, H1s, word counts (3, 6C):** Done. Every page has a unique 51–58 char `<title>`, unique 151–159 char `<meta name="description">`, single distinct `<h1>`, 514–2,635 words on core/hub/policy pages, and 899–1,309 words on all 20 launch blog posts.
 - [x] **Schema validates (5):** Done. Valid JSON-LD `@graph` on every page: `Organization` (`name: "My IPTV Subs"`, `areaServed: "United States"`, no invented `sameAs`), `WebSite` with `SearchAction`, `WebPage` with `dateModified` on non-posts, `BlogPosting` with `Organization` as both `author` and `publisher` on all 20 posts, `BreadcrumbList`, `FAQPage` strictly matching visible FAQs, and `Service`/`Offer` covering all 40 Section 7C plan offers.
@@ -150,4 +150,46 @@ Audited via headless Chrome Lighthouse (`npx lighthouse`, mobile throttling, cat
 - [x] **Switcher, 5-device limit, every WhatsApp number and message (7C):** Done. Single `#pricing` section swaps Standard and Premium 1-device cards and 1-to-5 device tables in place; max 5 devices; all 42 unique WhatsApp links point to `https://wa.me/12097559199?text=...` with exact URL-encoded messages; zero `<form>`, zero `mailto:`, zero `tel:` links.
 - [x] **Accessibility, speed, mobile at 375/768/1440px, no broken links or images:** Done. WCAG 4.5:1+ contrast (`100/100` Lighthouse Accessibility), `:focus-visible` keyboard rings, alt text, responsive 375px / 768px / 1440px verified via CDP (`scrollWidth <= innerWidth`) with zero broken internal links or images.
 - [x] **Launch is the core pages plus up to 20 posts:** Done. Launch build contains the core/legal/hub structure plus exactly the top 20 Week 1 launch posts (`WEEKLY-ROUTINE.md` governs Week 2 mirrored post and Week 3+ batches).
-- **After go-live items:** Custom domain DNS + HTTPS certificate provisioning on `myiptvsub.store`, Google Search Console & Bing Webmaster Tools `sitemap.xml` submission, and live analytics monitoring.
+- [x] **Go-live completed (`2026-12-26`):** Custom domain `https://myiptvsub.store/` live over enforced HTTPS, verified in Google Search Console (`sitemap.xml` accepted with `Success`, `34` pages discovered), and Google Analytics 4 (`G-G4XXR8J6P1`) verified firing `HTTP 204` `g/collect` beacons.
+
+---
+
+## 7. Live Production Deployment & Go-Live Verification (`2026-12-26`)
+
+### 7A. Hosting, DNS & HTTPS Status
+- **GitHub Repository:** `https://github.com/Citizen4004/myiptvsub-store` (`main` branch)
+- **Provider Default URL:** `https://citizen4004.github.io/myiptvsub-store/` (redirects `301` to `https://myiptvsub.store/`)
+- **Live Custom Domain URL:** `https://myiptvsub.store/` (`HTTP/2 200`, `https_enforced: true`, `www.myiptvsub.store` `301`-redirects to `https://myiptvsub.store/`, Let's Encrypt certificate approved through `2027-03-26`)
+- **Live Root Technical Endpoints:**
+  - `https://myiptvsub.store/sitemap.xml` -> `200 OK` (`34` canonical trailing-slash URLs)
+  - `https://myiptvsub.store/robots.txt` -> `200 OK` (`Allow: /` + explicit allow rules for `GPTBot`, `OAI-SearchBot`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`, `CCBot`)
+  - `https://myiptvsub.store/llms.txt` -> `200 OK`
+  - `https://myiptvsub.store/BUILD-REPORT.md` & `https://myiptvsub.store/BLOG-QUEUE.md` -> `404 Not Found` (never published as web pages)
+- **Live Internal Link Crawl:** Crawled all `34` live sitemap URLs (`35` unique internal URLs including logo/assets) -> **`0` broken internal links**.
+
+### 7B. Google Search Console Status
+- **Property:** `https://myiptvsub.store/` — **Ownership Verified** via both `<meta name="google-site-verification" content="clSLyC5n0d195DPp5dSPfOb-hxIZaoC2_zmZsRPqsYw" />` and `https://myiptvsub.store/google16085aeb7655fb2a.html`.
+- **Sitemap Submission:** `/sitemap.xml` submitted on `2026-12-26` — **Status: `Success`**, **Discovered pages: `34`** (`0` errors).
+- **Live URL Inspection & Indexing Requests:**
+  - Live URL Test on `https://myiptvsub.store/` confirmed **`URL is available to Google`** / **`Page availability: Page can be indexed`** (superseding Google's Dec 11 historical snapshot of Hostinger's old `2.57.91.91` parked `robots.txt`).
+  - Manual **Request Indexing** hit the Google account's daily Search Console quota (`Quota Exceeded: Sorry--we couldn't process this request because you've exceeded your daily quota. Please try submitting this again tomorrow.`). All `34` URLs are already queued for crawling via the accepted `/sitemap.xml` and remain listed in priority order (core pages `1–10`, launch posts `11–30`, category hubs `31–34`) for optional manual URL Inspection requests once the daily account quota resets.
+
+### 7C. Google Analytics 4 (GA4) Status
+- **Account:** `Myiptvsub` (`420988543`)
+- **Property:** `My IPTV Subs (myiptvsub.store)` (`571662180`, US time zone, USD)
+- **Web Data Stream:** `My IPTV Subs - myiptvsub.store` (Stream ID `16630777615`, URL `https://myiptvsub.store`)
+- **Measurement ID:** `G-G4XXR8J6P1`
+- **Live Beacon Verification on `https://myiptvsub.store/`:**
+  - `https://www.googletagmanager.com/gtag/js?id=G-G4XXR8J6P1` -> `HTTP 200`
+  - `https://www.google-analytics.com/g/collect?v=2&tid=G-G4XXR8J6P1...` -> `HTTP 204` (verified firing on live page load)
+
+### 7D. Live Custom Domain Lighthouse Mobile Scores (With GA4 `G-G4XXR8J6P1` Active)
+
+| Live Custom Domain URL | Performance | Accessibility | Best Practices | SEO | Mobile LCP | Mobile CLS | TBT |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `https://myiptvsub.store/` | **96** | **100** | **100** | **100** | `1.2 s` | `0.000` | `220 ms` |
+| `https://myiptvsub.store/blog/iptv-smarters-failed-to-authorize/` | **99** | **100** | **100** | **100** | `1.0 s` | `0.000` | `120 ms` |
+
+### 7E. Outstanding Items
+- **Optional Post-Quota Manual Indexing Requests:** While all `34` pages are already discovered and queued via `/sitemap.xml` (`Status: Success`), manual URL Inspection -> *Request Indexing* can be submitted in batches (~10–12 URLs/day starting with core pages `/` through `/privacy-policy/`) after Google Search Console's daily account quota resets tomorrow.
+- **Week 2+ Editorial Cadence:** Follow `WEEKLY-ROUTINE.md` and `BLOG-QUEUE.md` starting `2027-01-02` (Week 2 mirrored post `/blog/what-are-iptv-services-explained/`, followed by up to 7 queued posts per week in Week 3+).
