@@ -1,40 +1,56 @@
-# Weekly Publishing & Maintenance Routine — My IPTV Subs (`myiptvsub.store`)
+# Weekly routine
 
-This document governs all post-launch editorial work following Week 1 launch (`9` core/policy pages, `1` blog index, `4` category hubs, and the top `20` researched launch posts). Never publish future queued posts early, and never publish `BUILD-PROMPT.md`, `BUILD-REPORT.md`, `BLOG-QUEUE.md`, or `WEEKLY-ROUTINE.md` as web pages.
+Save this file in the project root as WEEKLY-ROUTINE.md, then schedule it (see the message at the bottom).
+
+Read BUILD-PROMPT.md, BLOG-QUEUE.md and BUILD-REPORT.md, then do the steps in order. Never report a step as done if it did not happen. If you cannot access the project files, deploy, or open Search Console, stop and report it.
+
+## Every week
+
+### 1. Check indexing and fix
+1. Run URL Inspection on every published URL not yet confirmed as indexed. Keep the status list in BUILD-REPORT.md.
+2. Find each cause and fix it: noindex, robots.txt block, wrong canonical, redirect or 404, missing from sitemap, no internal links, thin or duplicate content.
+3. Deploy, verify on the live site, and request indexing for the fixed pages.
+4. A page under 14 days old with no technical fault is only waiting: leave it. Do not change indexed pages in this step.
+5. If more than half of the pages older than 14 days are still not indexed, skip step 2 this week, improve those pages and report.
+
+### 2. Publish the batch
+Follow Sections 6D, 6C, 6G and 7D of BUILD-PROMPT.md. Link new posts into their hubs, deploy, update sitemap.xml and llms.txt, request indexing (stop at the daily limit and list the rest), and update BLOG-QUEUE.md.
+
+### 3. Report
+What was not indexed, what was fixed, what was published, what is waiting for me.
+
+## Also, in the first run of each month
+
+### Start by asking me for what you need
+Send this message first, with the real domains, country, month and dates filled in. Do not just say "monthly maintenance is due".
+
+> **Monthly check for [our domain]. I need this from you:**
+>
+> **1. Two Semrush files.** For each domain: open Semrush > SEO > Organic Research (or Organic Rankings), type the domain, choose [target country], open the Positions tab, click Export > CSV.
+> - Reference website [reference domain]: name it `positions-reference-[YYYY-MM].csv`
+> - Our website [our domain]: name it `positions-ours-[YYYY-MM].csv`
+>
+> Attach both here. If Semrush shows no data for our domain, tell me and I will use Search Console.
+>
+> **2. Your approval** (I will list the pages after comparing): which changes to indexed pages may I make?
+>
+> **3. Backlink messages** (I will draft them below): send them, then tell me which ones you sent and any replies.
+
+Do the rest of the run without waiting. Do the steps that need my files or approval when they arrive. At the end, and at the top of every weekly report until it is done, list what you are still waiting for under "Waiting on you". If last month's backlink messages have no status, ask about them.
+
+### 4. Scoreboard (are we beating the reference website?)
+Using the two Semrush files requested above, add to SCOREBOARD.md for each main keyword: | Date | Keyword | Reference position | Our position | Change |. If Semrush shows nothing for our domain yet, use Search Console's average position and label it. Say plainly who is ahead. For keywords where we are behind, say what the leading page has that ours lacks.
+
+### 5. Backlinks
+Find up to 5 real third-party sites that could genuinely link to us (relevant directories, forums, blogs, review sites). Give a reason and a short outreach draft for each. I send them. No paid links, link schemes or links from my other websites. Record them in BACKLINKS.md with their status.
+
+### 6. Improve
+From Search Console and the scoreboard, list pages worth improving (falling clicks, impressions without clicks, stuck positions). Wait for my approval before changing indexed pages.
+
+### 7. Health
+Check for broken links and images, robots.txt, llms.txt, sitemap, schema, matching contact details, and new Google updates (developers.google.com/search/updates, status.search.google.com).
 
 ---
 
-## 1. Release Cadence Rules (Section 6D & Section 6G)
-- **Week 1 (Completed at Launch — `2026-12-26`):** All core/policy pages, category hubs, and Priorities `1–20` in `BLOG-QUEUE.md`.
-- **Week 2 (`2027-01-02`):** Publish the **Mirrored Posts** section of `BLOG-QUEUE.md` first (up to 20 maximum). Because the reference website (`myiptvsubs.com`) had **1** eligible blog post (`what-is-iptv-usa`, re-angled to `what are iptv services` at `/blog/what-are-iptv-services-explained/` so it never overlaps Homepage `/`), publish that rewritten post in Week 2 after verifying **under 20% 3-gram and 4-gram text overlap** against the reference post.
-- **Week 3 Onward (`2027-01-09+`):** Publish **up to 7 posts per week** from the `Queued` rows of `BLOG-QUEUE.md` (Priorities `21–33` and future keyword gap additions). Seven is a ceiling, never a quota—skip or merge any topic that cannot add concrete value over live results.
-
----
-
-## 2. Pre-Draft Verification Checklist (Every Weekly Batch)
-Before writing a single paragraph for a queued row in `BLOG-QUEUE.md`:
-1. **Zero Keyword Cannibalization Check (Section 2):** Confirm no existing core page, category hub, mirrored post, or published blog post already targets the same search intent. If live Google/Bing top-10 results overlap an existing URL on `myiptvsub.store` by 6+ shared ranking URLs, merge the new facts into the existing page and update its `dateModified` instead of creating a new URL.
-2. **Live SERP & Gap Audit (Sections 0D & 6G):** Search the primary keyword live, inspect the top 5 to 10 results, and confirm the *"What this post adds"* column in `BLOG-QUEUE.md` still addresses a real technical, statutory, or comparative gap. If top results already cover the topic completely and nothing original can be added, mark the row `Dropped (6G)` in `BLOG-QUEUE.md`.
-3. **Source & Citation Verification (Section 6C):** Collect **3 to 4 authoritative external sources** (IETF RFCs, ITU/HDMI/ATSC standards, federal statutes/eCFR, official Apple/Google/Amazon/Roku/Samsung/LG documentation, or vetted open-source repositories) and verify each URL returns `HTTP 200` with `curl` before linking it. Cut any claim that cannot be backed by a live primary source.
-
----
-
-## 3. Drafting & On-Page Requirements
-Every new post added to `src/data/postsBatch*.ts` (and exported via `src/data/blogPosts.ts`) must satisfy:
-- **Title:** Unique, `50–60` characters exact.
-- **Meta Description:** Unique, `140–160` characters exact.
-- **H1 & Takeaway:** Single `<h1>` sharing the title's topic without copying it, followed immediately by a `1–2` sentence takeaway stating what the article covers and who it is for.
-- **Depth:** `800+` substantive words on competitive topics without filler (shorter complete answers must be justified in `BUILD-REPORT.md`).
-- **Schema:** `BlogPosting` JSON-LD with `My IPTV Subs` (`Organization`, never a `Person`) as both `author` and `publisher`, `BreadcrumbList`, and `FAQPage` only when visible `<details>` FAQs are rendered.
-- **Internal Linking:** Link to its parent `/blog/category/[slug]/` hub and at least one relevant core page (`/`, `/usa-iptv-channels-list/`, `/usa-iptv-player-setup-guide/`, `/iptv-usa-faqs/`, or `/contact-us/`) using descriptive anchor text.
-- **Section 7C & 7D Compliance:**
-  - All pricing mentions match Section 7C fixed Standard/Premium USD rates (`1 to 5` devices max) and route exclusively to `https://wa.me/12097559199?text=...` (zero forms, zero `mailto:` links).
-  - Zero banned AI phrasing (`delve`, `leverage`, `robust`, `seamless`, `elevate`, `unlock`, `game-changer`, `"in conclusion"`, `"it's worth noting"`, `"navigate the landscape"`), zero `"not X, but Y"` contrasts, zero dramatic one-line closers, zero frequent em-dashes, and zero invented personal tests, ratings, reviews, or screenshots.
-
----
-
-## 4. Build, QA & Post-Batch Pruning
-1. Run `npm run build` so Astro regenerates static HTML, `/sitemap.xml`, and `/llms.txt` with `trailingSlash: 'always'`.
-2. Run the automated audit check across `dist/` verifying title/description lengths, word counts, zero broken links, zero Section 7D violations, and (< 20% n-gram overlap for Week 2 mirrored posts).
-3. Verify local `200` status codes via `npx astro preview` + `curl` and confirm mobile Lighthouse scores remain **90+** across Performance, Accessibility, Best Practices, and SEO.
-4. **Post-Batch Quality Review (Section 6G.4):** Review the newly built batch alongside earlier posts; rewrite or cut any post that merely repeats common online summaries, then update `Status` and `Publish date` in `BLOG-QUEUE.md` and `BUILD-REPORT.md`.
+## Message to paste into the build conversation
+Create a persistent Scheduled Automation for this project that runs weekly, starting on [DATE: one week after the website went live]. Each run: read WEEKLY-ROUTINE.md in this project and follow it. Save that file and BUILD-PROMPT.md in the project first if they are not there. Before scheduling, do a test run that only checks access to the project files, deployment and Search Console, and publishes nothing.
